@@ -1068,9 +1068,9 @@ trackWrap.addEventListener("wheel", (e) => {
   const now = performance.now();
   const horiz = Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey;
   if (!horiz) return;                                  // vertikal → Seite scrollt normal
-  const dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX;
-  e.preventDefault(); e.stopPropagation();           // Seite bekommt nichts vom horizontalen Wischen
-  trackWrap.scrollLeft += dx * 1.8;
+  e.stopPropagation();                               // Seite bekommt nichts vom horizontalen Wischen
+  // Trackpad: der Browser scrollt die Reihe selbst (mit seinem Schwung) – Firefox lässt sich das ohnehin nicht abnehmen
+  if (e.shiftKey && !e.deltaX) { e.preventDefault(); trackWrap.scrollLeft += e.deltaY; }   // Shift + Mausrad
   work.hInput = now; work.snapTo = null;
 }, { passive: false });
 
@@ -1111,7 +1111,8 @@ addEventListener("touchcancel", () => { touchOnTrack = false; }, { passive: true
 trackWrap.addEventListener("scroll", () => {
   // eigenes Setzen (Einrasten) ignorieren; Finger oder Nachschwung zählen als Eingabe
   if (Math.abs(trackWrap.scrollLeft - work.wrote) < 1) return;
-  if (touchOnTrack || performance.now() - touchEndT < 2500) { work.hInput = performance.now(); work.snapTo = null; }
+  // jedes fremde Scrollen (Finger, Trackpad, Nachschwung) zählt als Eingabe → Einrasten wartet, bis es zur Ruhe kommt
+  work.hInput = performance.now(); work.snapTo = null;
 }, { passive: true });
 function updateWork(dt) {
   // weit weg vom Abschnitt und nichts in Bewegung → gar nichts messen (spart erzwungene Layouts beim Scrollen)

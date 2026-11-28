@@ -881,3 +881,6 @@ body.is-loaded .nav__brand, body.is-loaded .nav__links, body.is-loaded .nav__ico
 
 /* v109 – keine Kategorie-Pillen auf den Karten (steht schon in der Filterauswahl) */
 .card__tags { display: none; }
+
+/* v110 – horizontales Wischen in der Reihe löst nicht „Zurück“ im Browser aus */
+.track-wrap { overscroll-behavior-x: contain; }
