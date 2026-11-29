@@ -70,70 +70,13 @@
     ]
   },
   {
-    "title": "Alles nur Schein",
-    "slug": "alles-nur-schein",
-    "year": "2022",
-    "tags": [
-      "Video"
-    ],
-    "cover": "assets/img/Titelbild-Alles-nur-schein_2400x2400_04.jpg",
-    "short": "Ein Video aus dem Studium zur Frage „Was kann Design?“. Meine Antwort: den Geldschein.",
-    "text": "Im Modul Cast sollten wir mit einem Video zeigen, was Design kann. Meine Antwort war der Geldschein. Ästhetik, Funktion und Sicherheit stecken in kaum einem anderen Objekt so dicht beieinander.\n\nText, Moderation und Postproduktion kamen von mir. Das Moderieren war schwieriger als gedacht, ohne Brille und mit der nächsten Zeile im Kopf zwischen jedem Take. Das Video sollte nicht nur informieren, sondern auch unterhalten. Gelernt habe ich vor allem eins: Einen Greenscreen sollte man ordentlich ausleuchten.",
-    "media": [
-      {
-        "type": "youtube",
-        "src": "assets/img/exhibeat-1-plakat-vol1.jpg",
-        "url": "https://www.youtube.com/watch?v=EUNQqdJx6YE",
-        "ratio": "4:3"
-      }
-    ]
-  },
-  {
-    "title": "Dampfende Wildsau",
-    "slug": "dampfende-wildsau",
-    "year": "2019",
-    "tags": [
-      "Grafik"
-    ],
-    "cover": "assets/img/dampfende-wildsau-titelbild.jpg",
-    "short": "Ein Logo aus meinen Anfängen, dazu ein Plakat für den Wildsau-Stream. Inzwischen wird das Logo mehrfach als Tattoo getragen.",
-    "text": "Die dampfende Wildsau gehört zu meinen ersten Logos. Vieles würde ich heute anders machen. Trotzdem hat sie Bestand, und zwar so sehr, dass sie inzwischen mehrfach als Tattoo getragen wird.\n\nSpäter kam noch ein Plakat dazu: Wildsau on Twitch, für den Stream.\n\nDas Gesicht einer Gemeinschaft zu gestalten, ist jedes Mal etwas Besonderes. Die eigene Arbeit in der Region wiederzusehen, freut mich bis heute. Auf Haut ist das noch mal eine andere Nummer.",
-    "media": [
-      {
-        "src": "assets/img/dampfende-wildsau-1-logo.png"
-      },
-      {
-        "src": "assets/img/dampfende-wildsau-2-plakat-wildsau-on-twitch.jpg"
-      }
-    ]
-  },
-  {
-    "title": "Pfand 2.0",
-    "slug": "pfand-2-0",
-    "tags": [
-      "Ideen"
-    ],
-    "short": "Ein Pfandautomat im Stil alter Spielautomaten, der zusammengeknüllte PET-Flaschen scannen kann.",
-    "text": "Im Studium ist dieser Pfandautomat entstanden, inspiriert von alten Videospielautomaten. Er kann zusammengeknüllte PET-Flaschen scannen. So bringt man mehr auf einmal zurück und muss sich nicht mit sperrigen Flaschen abmühen.\n\nAus einer lästigen Pflicht wird so fast etwas, auf das man Lust hat."
-  },
-  {
-    "title": "El Macuá",
-    "slug": "el-macua",
-    "year": "2020",
-    "tags": [
-      "Ideen"
-    ],
-    "short": "Ein Messer aus gebrauchten Teppichmesserklingen, inspiriert vom Macuahuitl, einer alten mesoamerikanischen Waffe.",
-    "text": "Im zweiten Semester sollten wir im Fach CGO ein neues Messer entwerfen, das klassische Teppichmesserklingen nutzt. Als Vorbild diente mir der Macuahuitl, eine alte mesoamerikanische Waffe.\n\nTeppichmesserklingen werden meist nur an der Spitze stumpf. El Macuá verwendet sie deshalb weiter. Die Klingen sitzen sich gegenüber und bilden zusammen eine sägeartige Schneide. Die Ornamente oben sind gleichzeitig Flügelmuttern: hochklappen, drehen, bis genug Platz ist, Klingen rein.\n\nDamit kann man sich durch den eigenen Garten oder den nächstgelegenen Dschungel schlagen und nebenbei alte Klingen recyceln."
-  },
-  {
     "title": "Freie Plakatserie",
     "slug": "freie-plakatserie",
     "year": "2021 – 2023",
     "tags": [
       "Grafik"
     ],
-    "cover": "assets/img/plakatserie-titelbild.jpg",
+    "cover": "assets/img/Titelbild-Plakatserie_2400x2400_02.jpg",
     "short": "Freie Plakatserie aus dem Studium. Selbst erstellte Texturen treffen auf minimalistische Grafik und Typo.",
     "text": "Irgendwann habe ich einfach drauflos gestaltet. Ohne Briefing, ohne Kunde, nur mit der Frage, welche Workflows mir eigentlich Spaß machen. Daraus ist über zwei Jahre diese Plakatserie entstanden und nebenbei auch mein persönlicher Stil.\n\nDie Texturen habe ich größtenteils selbst erstellt, mit Verzerrungs- und Unschärfefiltern und Blendmodi, bis aus etwas Digitalem etwas fast Analoges wurde. Dazu kommen reduzierte Grafiken und Typo. Gearbeitet habe ich in Affinity, wo Bild, Vektor und Layout in einem Programm stecken. Das hat sich weniger nach Gestalten angefühlt und mehr nach Jammen.",
     "media": [
@@ -200,8 +143,64 @@
       {
         "src": "assets/img/plakatserie-001.jpg"
       }
+    ]
+  },
+  {
+    "title": "Alles nur Schein",
+    "slug": "alles-nur-schein",
+    "year": "2022",
+    "tags": [
+      "Video"
     ],
-    "columns": "3"
+    "cover": "assets/img/Titelbild-Alles-nur-schein_2400x2400_04.jpg",
+    "short": "Ein Video aus dem Studium zur Frage „Was kann Design?“. Meine Antwort: den Geldschein.",
+    "text": "Im Modul Cast sollten wir mit einem Video zeigen, was Design kann. Meine Antwort war der Geldschein. Ästhetik, Funktion und Sicherheit stecken in kaum einem anderen Objekt so dicht beieinander.\n\nText, Moderation und Postproduktion kamen von mir. Das Moderieren war schwieriger als gedacht, ohne Brille und mit der nächsten Zeile im Kopf zwischen jedem Take. Das Video sollte nicht nur informieren, sondern auch unterhalten. Gelernt habe ich vor allem eins: Einen Greenscreen sollte man ordentlich ausleuchten.",
+    "media": [
+      {
+        "type": "youtube",
+        "src": "assets/img/exhibeat-1-plakat-vol1.jpg",
+        "url": "https://www.youtube.com/watch?v=EUNQqdJx6YE",
+        "ratio": "4:3"
+      }
+    ]
+  },
+  {
+    "title": "Dampfende Wildsau",
+    "slug": "dampfende-wildsau",
+    "year": "2019",
+    "tags": [
+      "Grafik"
+    ],
+    "cover": "assets/img/dampfende-wildsau-titelbild.jpg",
+    "short": "Ein Logo aus meinen Anfängen, dazu ein Plakat für den Wildsau-Stream. Inzwischen wird das Logo mehrfach als Tattoo getragen.",
+    "text": "Die dampfende Wildsau gehört zu meinen ersten Logos. Vieles würde ich heute anders machen. Trotzdem hat sie Bestand, und zwar so sehr, dass sie inzwischen mehrfach als Tattoo getragen wird.\n\nSpäter kam noch ein Plakat dazu: Wildsau on Twitch, für den Stream.\n\nDas Gesicht einer Gemeinschaft zu gestalten, ist jedes Mal etwas Besonderes. Die eigene Arbeit in der Region wiederzusehen, freut mich bis heute. Auf Haut ist das noch mal eine andere Nummer.",
+    "media": [
+      {
+        "src": "assets/img/dampfende-wildsau-1-logo.png"
+      },
+      {
+        "src": "assets/img/dampfende-wildsau-2-plakat-wildsau-on-twitch.jpg"
+      }
+    ]
+  },
+  {
+    "title": "Pfand 2.0",
+    "slug": "pfand-2-0",
+    "tags": [
+      "Ideen"
+    ],
+    "short": "Ein Pfandautomat im Stil alter Spielautomaten, der zusammengeknüllte PET-Flaschen scannen kann.",
+    "text": "Im Studium ist dieser Pfandautomat entstanden, inspiriert von alten Videospielautomaten. Er kann zusammengeknüllte PET-Flaschen scannen. So bringt man mehr auf einmal zurück und muss sich nicht mit sperrigen Flaschen abmühen.\n\nAus einer lästigen Pflicht wird so fast etwas, auf das man Lust hat."
+  },
+  {
+    "title": "El Macuá",
+    "slug": "el-macua",
+    "year": "2020",
+    "tags": [
+      "Ideen"
+    ],
+    "short": "Ein Messer aus gebrauchten Teppichmesserklingen, inspiriert vom Macuahuitl, einer alten mesoamerikanischen Waffe.",
+    "text": "Im zweiten Semester sollten wir im Fach CGO ein neues Messer entwerfen, das klassische Teppichmesserklingen nutzt. Als Vorbild diente mir der Macuahuitl, eine alte mesoamerikanische Waffe.\n\nTeppichmesserklingen werden meist nur an der Spitze stumpf. El Macuá verwendet sie deshalb weiter. Die Klingen sitzen sich gegenüber und bilden zusammen eine sägeartige Schneide. Die Ornamente oben sind gleichzeitig Flügelmuttern: hochklappen, drehen, bis genug Platz ist, Klingen rein.\n\nDamit kann man sich durch den eigenen Garten oder den nächstgelegenen Dschungel schlagen und nebenbei alte Klingen recyceln."
   },
   {
     "title": "Typografieplakate",
