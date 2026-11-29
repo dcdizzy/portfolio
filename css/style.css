@@ -895,3 +895,13 @@ body.is-loaded .nav__brand, body.is-loaded .nav__links, body.is-loaded .nav__ico
 .pov__head-title.is-mq { -webkit-mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 10px), transparent);
   mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 10px), transparent); padding-left: 10px; margin-left: -10px; }
 .pov__head .back svg { width: clamp(11px, 1vw, 14px); height: clamp(11px, 1vw, 14px); }
+
+/* YouTube-Einbettung (Seitenverhältnis pro Video über das CMS, Standard 16:9) */
+.media__item.is-embed, .split__media .media__item.is-embed { aspect-ratio: 16 / 9; }
+.media__item iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* Projektbilder optional in 2 oder 3 Spalten (CMS-Feld „Bilder nebeneinander“); Titelbild und Videos über die volle Breite */
+.split__media.cols-2, .split__media.cols-3 { display: grid; gap: 16px; align-items: start; }
+.split__media.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.split__media.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.split__media.cols-2 > .is-cover, .split__media.cols-3 > .is-cover, .split__media.cols-2 > .is-embed, .split__media.cols-3 > .is-embed { grid-column: 1 / -1; }
+@media (max-width: 600px) { .split__media.cols-3 { gap: 8px; } }
