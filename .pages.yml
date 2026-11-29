@@ -82,16 +82,8 @@ content:
             label: Bildunterschrift (optional)
             type: string
       - name: columns
-        label: Bilder nebeneinander (Projektseite)
-        type: select
-        options:
-          values:
-            - name: "1"
-              label: "1 (untereinander)"
-            - name: "2"
-              label: "2"
-            - name: "3"
-              label: "3"
+        label: Bilder nebeneinander auf der Projektseite (1, 2 oder 3 – leer = untereinander)
+        type: number
       - name: palette
         label: Farben des Hintergrunds (optional, 4 Hex-Werte wie #1a2b3c – dunkel, mittel, hell, Akzent)
         type: string
