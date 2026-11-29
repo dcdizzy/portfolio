@@ -20,7 +20,7 @@
     "columns": 2
   },
   {
-    "title": "Kerf-Lampe",
+    "title": "Kerf-Leuchte",
     "slug": "kerf-lampe",
     "year": "2021",
     "tags": [
@@ -345,13 +345,5 @@
       "Grafik"
     ],
     "short": "Plattencover für Slippy Slopes."
-  },
-  {
-    "title": "Divergence",
-    "slug": "divergence",
-    "tags": [
-      "Grafik"
-    ],
-    "short": "Cover für die EP „Divergence“ von Peter Leupold."
   }
 ]
