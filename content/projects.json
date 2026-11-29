@@ -280,5 +280,19 @@
     ],
     "short": "Drei Plattencover für eine fiktive Band, die zusammen eine Serie ergeben.",
     "text": "Shadows in the Attic gibt es nicht. Die Cover schon. Für die fiktive Band habe ich drei Plattencover gestaltet, die aufeinander aufbauen und zusammen eine Serie ergeben."
+  },
+  {
+    "title": "Reflective System Teaser",
+    "slug": "reflective-system",
+    "year": "2025",
+    "tags": [
+      "Video"
+    ],
+    "cover": "assets/img/Titelbild-Reflective-System-Teaser_2400x2400_01.jpg",
+    "media": [
+      {
+        "type": "video"
+      }
+    ]
   }
 ]
