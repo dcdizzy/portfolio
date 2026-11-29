@@ -210,7 +210,24 @@
     ],
     "cover": "assets/img/Titelbild-Kalender2021_2400x2400_01.jpg",
     "short": "Ein Kalender für 2021, jeder Monat auf eine einfache Form reduziert. Entstanden als Last-Minute-Weihnachtsgeschenk.",
-    "text": "Eigentlich ein Last-Minute-Weihnachtsgeschenk, entsprechend kurz war die Entstehungszeit. Die Aufgabe, die ich mir gestellt habe: jeden Monat so minimalistisch wie möglich darstellen, ohne dass er austauschbar wird.\n\nIch arbeite gern mit Vektoren, deshalb war der Zeitdruck weniger schlimm, als er klingt. Eher im Gegenteil."
+    "text": "Eigentlich ein Last-Minute-Weihnachtsgeschenk, entsprechend kurz war die Entstehungszeit. Die Aufgabe, die ich mir gestellt habe: jeden Monat so minimalistisch wie möglich darstellen, ohne dass er austauschbar wird.\n\nIch arbeite gern mit Vektoren, deshalb war der Zeitdruck weniger schlimm, als er klingt. Eher im Gegenteil.",
+    "media": [
+      {
+        "type": "image",
+        "src": "assets/img/kalender-1.jpg"
+      },
+      {
+        "type": "image",
+        "src": "assets/img/kalender-2.jpg"
+      },
+      {
+        "type": "image",
+        "src": "assets/img/kalender-3.jpg"
+      },
+      {
+        "type": "image"
+      }
+    ]
   },
   {
     "title": "Dampfende Wildsau",
