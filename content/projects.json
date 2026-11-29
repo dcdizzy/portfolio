@@ -67,7 +67,8 @@
       {
         "src": "assets/img/exhibeat-2-plakat-vol2.jpg"
       }
-    ]
+    ],
+    "columns": 2
   },
   {
     "title": "Freie Plakatserie",
