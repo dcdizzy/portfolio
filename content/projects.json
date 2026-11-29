@@ -205,6 +205,65 @@
     "text": "Im zweiten Semester sollten wir im Fach CGO ein neues Messer entwerfen, das klassische Teppichmesserklingen nutzt. Als Vorbild diente mir der Macuahuitl, eine alte mesoamerikanische Waffe.\n\nTeppichmesserklingen werden meist nur an der Spitze stumpf. El Macuá verwendet sie deshalb weiter. Die Klingen sitzen sich gegenüber und bilden zusammen eine sägeartige Schneide. Die Ornamente oben sind gleichzeitig Flügelmuttern: hochklappen, drehen, bis genug Platz ist, Klingen rein.\n\nDamit kann man sich durch den eigenen Garten oder den nächstgelegenen Dschungel schlagen und nebenbei alte Klingen recyceln."
   },
   {
+    "title": "Re:Sense",
+    "slug": "resense",
+    "year": "2024",
+    "tags": [
+      "Ideen",
+      "Grafik"
+    ],
+    "cover": "assets/img/resense-titelbild.jpg",
+    "short": "Meine Bachelorarbeit über das Speichern von Räumen. Damit man Omas Küche nicht nur noch einmal sieht, sondern auch riecht.",
+    "text": "Mein Vater liebt „Zurück in die Zukunft“ und hat das an mich weitergegeben. Vielleicht fasziniert mich Zeit deshalb so sehr. Eine Zeitmaschine kann ich nicht bauen. Also habe ich mir in meiner Bachelorarbeit überlegt, wie man vergangene Räume zumindest noch einmal erleben kann.\n\nBild und Ton lassen sich heute schon gut einfangen. Ein Lidar-Scan liefert das digitale Abbild des Zimmers, dazu kommen die Geräusche und sogar der Hall des Raumes. Spannend wird es beim Geruch. Er ist der einzige Sinn mit direktem Draht zu Erinnerung und Gefühl. Einmal an Omas altem Seidenhemd gerochen, und man steht wieder in ihrer Küche.\n\nWeil man Gerüche noch nicht speichern kann, zäumt Re:Sense das Pferd von hinten auf. Man gibt dem Raum über längere Zeit einen dezenten Duft, der sich mit dem Gedächtnis verknüpft. Beim Wiedererleben in VR bläst das Wiedergabegerät Re:Sense Scentia den passenden Duft sanft ins Gesicht. Für Premiumkunden analysieren ausgebildete Geruchsexperten, die Scentinels, den echten Raumduft.\n\nZum Konzept gehören das Produktdesign, eine Roadmap bis hin zur VR-Brille mit Geruch, Plakate und ein Booklet. Die Marke spielt mit demselben Kontrast wie die Idee: Technologie trifft Nostalgie, schwarz-weißer Zeitungsstil trifft auf violett-pinke Verläufe.",
+    "media": [
+      {
+        "src": "assets/img/resense-01-plakat-zukunft-des-erinnerns.jpg"
+      },
+      {
+        "src": "assets/img/resense-02-scentia-schublade.jpg"
+      },
+      {
+        "src": "assets/img/resense-03-scentia-regal.jpg"
+      },
+      {
+        "src": "assets/img/resense-04-duftkatalog.jpg"
+      },
+      {
+        "src": "assets/img/resense-05-duftflasche.jpg"
+      },
+      {
+        "src": "assets/img/resense-06-booklet.jpg"
+      },
+      {
+        "src": "assets/img/resense-07-booklet-intro.jpg"
+      },
+      {
+        "src": "assets/img/resense-08-booklet-wohnzimmer.jpg"
+      },
+      {
+        "src": "assets/img/resense-09-booklet-riechen.jpg"
+      },
+      {
+        "src": "assets/img/resense-10-booklet-chapter-1.jpg"
+      },
+      {
+        "src": "assets/img/resense-11-booklet-scentinels.jpg"
+      },
+      {
+        "src": "assets/img/resense-12-booklet-zukunft.jpg"
+      },
+      {
+        "src": "assets/img/resense-13-booklet-branding.jpg"
+      },
+      {
+        "src": "assets/img/resense-14-plakat-uhr.jpg"
+      },
+      {
+        "src": "assets/img/resense-15-plakat-geraet.jpg"
+      }
+    ]
+  },
+  {
     "title": "Typografieplakate",
     "slug": "typografieplakate",
     "tags": [
