@@ -133,8 +133,75 @@
     "tags": [
       "Grafik"
     ],
+    "cover": "assets/img/plakatserie-titelbild.jpg",
     "short": "Freie Plakatserie aus dem Studium. Selbst erstellte Texturen treffen auf minimalistische Grafik und Typo.",
-    "text": "Irgendwann habe ich einfach drauflos gestaltet. Ohne Briefing, ohne Kunde, nur mit der Frage, welche Workflows mir eigentlich Spaß machen. Daraus ist über zwei Jahre diese Plakatserie entstanden und nebenbei auch mein persönlicher Stil.\n\nDie Texturen habe ich größtenteils selbst erstellt, mit Verzerrungs- und Unschärfefiltern und Blendmodi, bis aus etwas Digitalem etwas fast Analoges wurde. Dazu kommen reduzierte Grafiken und Typo. Gearbeitet habe ich in Affinity, wo Bild, Vektor und Layout in einem Programm stecken. Das hat sich weniger nach Gestalten angefühlt und mehr nach Jammen."
+    "text": "Irgendwann habe ich einfach drauflos gestaltet. Ohne Briefing, ohne Kunde, nur mit der Frage, welche Workflows mir eigentlich Spaß machen. Daraus ist über zwei Jahre diese Plakatserie entstanden und nebenbei auch mein persönlicher Stil.\n\nDie Texturen habe ich größtenteils selbst erstellt, mit Verzerrungs- und Unschärfefiltern und Blendmodi, bis aus etwas Digitalem etwas fast Analoges wurde. Dazu kommen reduzierte Grafiken und Typo. Gearbeitet habe ich in Affinity, wo Bild, Vektor und Layout in einem Programm stecken. Das hat sich weniger nach Gestalten angefühlt und mehr nach Jammen.",
+    "media": [
+      {
+        "src": "assets/img/plakatserie-022.jpg"
+      },
+      {
+        "src": "assets/img/plakatserie-021.jpg"
+      },
+      {
+        "src": "assets/img/plakatserie-020.jpg"
+      },
+      {
+        "src": "assets/img/plakatserie-019.jpg"
+      },
+      {
+        "src": "assets/img/plakatserie-018.jpg"
+      },
+      {
+        "src": "assets/img/plakatserie-017.jpg"
+      },
+      {
+        "src": "assets/img/plakatserie-016.jpg"
+      },
+      {
+        "src": "assets/img/plakatserie-015.jpg"
+      },
+      {
+        "src": "assets/img/plakatserie-014.jpg"
+      },
+      {
+        "src": "assets/img/plakatserie-012.jpg"
+      },
+      {
+        "src": "assets/img/plakatserie-011.jpg"
+      },
+      {
+        "src": "assets/img/plakatserie-010.jpg"
+      },
+      {
+        "src": "assets/img/plakatserie-009.jpg"
+      },
+      {
+        "src": "assets/img/plakatserie-008.jpg"
+      },
+      {
+        "src": "assets/img/plakatserie-007.jpg"
+      },
+      {
+        "src": "assets/img/plakatserie-006.jpg"
+      },
+      {
+        "src": "assets/img/plakatserie-005.jpg"
+      },
+      {
+        "src": "assets/img/plakatserie-004.jpg"
+      },
+      {
+        "src": "assets/img/plakatserie-003.jpg"
+      },
+      {
+        "src": "assets/img/plakatserie-002.jpg"
+      },
+      {
+        "src": "assets/img/plakatserie-001.jpg"
+      }
+    ],
+    "columns": "3"
   },
   {
     "title": "Typografieplakate",

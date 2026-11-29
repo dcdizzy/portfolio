@@ -1447,7 +1447,7 @@ function fillProject(i) {
         </div>
         <div class="project__text" style="--i:3">${md(P.text)}</div>
       </aside>
-      <div class="split__media${P.media && P.media.length ? "" : " is-cover-only"}">${P.cover && P.media && P.media.length ? `<figure class="media__item is-cover" style="--i:1"><img src="${esc(P.cover)}" alt="${esc(P.title)}" style="object-position:${esc(P.coverPosition || "50% 50%")}" /></figure>` : ""}${media.map((m, k) => mediaItem(m, k, P)).join("")}</div>
+      <div class="split__media${P.media && P.media.length ? "" : " is-cover-only"}${+P.columns > 1 ? " cols-" + Math.min(3, +P.columns) : ""}">${P.cover && P.media && P.media.length ? `<figure class="media__item is-cover" style="--i:1"><img src="${esc(P.cover)}" alt="${esc(P.title)}" style="object-position:${esc(P.coverPosition || "50% 50%")}" /></figure>` : ""}${media.map((m, k) => mediaItem(m, k, P)).join("")}</div>
     </div>`;
   // Farben des Rahmens aus der Bildwelt (CMS-Palette, sonst Standard)
   if (P.palette && P.palette.length >= 4) POV.pal = P.palette.slice(0, 4).map(hexToRgb);

@@ -890,3 +890,10 @@ body.is-loaded .nav__brand, body.is-loaded .nav__links, body.is-loaded .nav__ico
 /* v111 – runde Ecken bleiben auch während der Federanimation (Skalierung + Unschärfe): Schnitt per clip-path statt nur overflow */
 @media (min-width: 901px) { .card { clip-path: inset(0 round 12px); } }
 @media (max-width: 900px) { .card__media { clip-path: inset(0 round 10px); } }
+
+/* v113: Projektbilder optional in 2 oder 3 Spalten (CMS-Feld „Bilder nebeneinander“); Titelbild und Videos über die volle Breite */
+.split__media.cols-2, .split__media.cols-3 { display: grid; gap: 16px; align-items: start; }
+.split__media.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.split__media.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.split__media.cols-2 > .is-cover, .split__media.cols-3 > .is-cover, .split__media.cols-2 > .is-embed, .split__media.cols-3 > .is-embed { grid-column: 1 / -1; }
+@media (max-width: 600px) { .split__media.cols-3 { gap: 8px; } }
