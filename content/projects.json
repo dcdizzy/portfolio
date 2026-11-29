@@ -20,32 +20,6 @@
     "columns": 2
   },
   {
-    "title": "Entspannungskarten",
-    "slug": "entspannungskarten",
-    "year": "2020",
-    "tags": [
-      "Grafik",
-      "Ideen"
-    ],
-    "cover": "assets/img/entspannungskarten-titelbild.jpg",
-    "short": "Eine Entspannungshilfe im Hosentaschenformat: fünf einfache Taktiken zum Runterkommen, ganz ohne Bildschirm.",
-    "text": "Die moderne Welt kann einem schnell zu viel werden. Meditations-Apps und -Videos versprechen Ruhe und Achtsamkeit, doch um sie zu finden, schaut man ausgerechnet auf das Gerät, das einen Großteil des Stresses verursacht. Ich finde, man darf das Handy ruhig öfter mal weglegen. Deshalb habe ich eine kleine Entspannungshilfe gestaltet, die in jede Hosentasche passt.\n\n„Einfache Taktiken zum Runterkommen“ ist eine Sammlung aus fünf simplen Beruhigungstechniken. Sie sollen helfen, die eigenen Gedanken aus dem negativen Strudel zu holen.\n\nDie Typografie jeder Karte spiegelt die jeweilige Taktik wider. Die Textur im Hintergrund lädt dazu ein, die positiv wirkenden Farben genauer zu betrachten und für sich selbst zu deuten.\n\nDas Etui hat einen Magnetverschluss, der den Spieltrieb weckt und nervöse Finger beschäftigt. Außerdem bleibt darin Platz, um die Karten mit eigenen Notizen oder Fotos zu ergänzen, die einem helfen, wieder zu sich zu finden.",
-    "media": [
-      {
-        "src": "assets/img/entspannungskarten-1-etui-offen.jpg"
-      },
-      {
-        "src": "assets/img/entspannungskarten-2-etui-geschlossen.jpg"
-      },
-      {
-        "src": "assets/img/entspannungskarten-3-karten-tisch.jpg"
-      },
-      {
-        "src": "assets/img/entspannungskarten-4-alle-karten.jpg"
-      }
-    ]
-  },
-  {
     "title": "Kerf-Lampe",
     "slug": "kerf-lampe",
     "year": "2021",
@@ -102,6 +76,32 @@
       },
       {
         "src": "assets/img/resense-15-plakat-geraet.jpg"
+      }
+    ]
+  },
+  {
+    "title": "Entspannungskarten",
+    "slug": "entspannungskarten",
+    "year": "2020",
+    "tags": [
+      "Grafik",
+      "Ideen"
+    ],
+    "cover": "assets/img/entspannungskarten-titelbild.jpg",
+    "short": "Eine Entspannungshilfe im Hosentaschenformat: fünf einfache Taktiken zum Runterkommen, ganz ohne Bildschirm.",
+    "text": "Die moderne Welt kann einem schnell zu viel werden. Meditations-Apps und -Videos versprechen Ruhe und Achtsamkeit, doch um sie zu finden, schaut man ausgerechnet auf das Gerät, das einen Großteil des Stresses verursacht. Ich finde, man darf das Handy ruhig öfter mal weglegen. Deshalb habe ich eine kleine Entspannungshilfe gestaltet, die in jede Hosentasche passt.\n\n„Einfache Taktiken zum Runterkommen“ ist eine Sammlung aus fünf simplen Beruhigungstechniken. Sie sollen helfen, die eigenen Gedanken aus dem negativen Strudel zu holen.\n\nDie Typografie jeder Karte spiegelt die jeweilige Taktik wider. Die Textur im Hintergrund lädt dazu ein, die positiv wirkenden Farben genauer zu betrachten und für sich selbst zu deuten.\n\nDas Etui hat einen Magnetverschluss, der den Spieltrieb weckt und nervöse Finger beschäftigt. Außerdem bleibt darin Platz, um die Karten mit eigenen Notizen oder Fotos zu ergänzen, die einem helfen, wieder zu sich zu finden.",
+    "media": [
+      {
+        "src": "assets/img/entspannungskarten-1-etui-offen.jpg"
+      },
+      {
+        "src": "assets/img/entspannungskarten-2-etui-geschlossen.jpg"
+      },
+      {
+        "src": "assets/img/entspannungskarten-3-karten-tisch.jpg"
+      },
+      {
+        "src": "assets/img/entspannungskarten-4-alle-karten.jpg"
       }
     ]
   },
