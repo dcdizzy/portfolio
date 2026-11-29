@@ -8,28 +8,28 @@
 /* =========================================================
    1. DATA  (Platzhalter – später aus CMS)
    ========================================================= */
-const CATS = ["Grafik", "Video", "UX", "Werbung", "Ideen"];
+const CATS = ["Grafik", "Video", "Digital", "Marke", "Objekt"];
 
 const SERVICES = {
   Grafik: {
-    desc: "Mit Grafikdesign hat bei mir alles angefangen. Vom reduzierten Logo bis zum ausdrucksstarken Veranstaltungsplakat verbinde ich klassisches Mediengestalter-Handwerk mit experimentellen Texturen, klarer Typografie und durchdachten Markenauftritten.",
-    list: ["Plakate", "Flyer", "Logos", "Markenauftritte"]
+    desc: "Mit Grafikdesign hat bei mir alles angefangen, mit 15 und den ersten Flyern für Vereine aus der Gegend. Heute verbinde ich klassisches Mediengestalter-Handwerk mit experimentellen Texturen und klarer Typografie, vom Plakat bis zum Buchlayout.",
+    list: ["Plakate", "Layout", "Illustration", "Compositing"]
   },
   Video: {
     desc: "Bewegtbild mit Rhythmus und Haltung. Weil ich selbst Musik mache, finde ich das Timing einer Szene: Schnitt, Motion Design, Color Grading und KI-gestützte Clips für Social Media und Kampagnen.",
     list: ["Schnitt", "Motion Design", "Color Grading", "KI-Video"]
   },
-  UX: {
-    desc: "Gestaltung, die sich am Menschen und an der Logik der Natur orientiert. Von Interfaces und Webdesign bis zu greifbaren Produktstudien, Prototypen und generativer, node-basierter Animation.",
-    list: ["Webdesign", "Interfaces", "Produktstudien", "Prototyping"]
+  Digital: {
+    desc: "Alles, was auf einem Bildschirm stattfindet. Social Ads, Webseiten und Interfaces. Ich denke in Systemen und dampfe Informationen ein, bis sie sich von selbst erklären, ob im Feed oder im Browser.",
+    list: ["Social Ads", "Webdesign", "Interfaces", "Prototyping"]
   },
-  Werbung: {
-    desc: "Kampagnen, Keyvisuals und Social-Media-Strategien aus zehn Jahren Agenturalltag. Werbemittel für Print, Web und Video, vom Ausstellungsplakat bis zur Performance-Ad, konzipiert und umgesetzt aus einer Hand.",
-    list: ["Kampagnen", "Keyvisuals", "Social Ads", "Print & Web"]
+  Marke: {
+    desc: "Logos, Kampagnen und alles, was eine Marke wiedererkennbar macht. Ich suche das eine Bild, in dem die Idee steckt, etwa ein Auge und eine Schallplatte für eine Ausstellung über Kunst und Musik. Eines meiner Logos wird inzwischen sogar mehrfach als Tattoo getragen.",
+    list: ["Logos", "Corporate Design", "Kampagnen", "Keyvisuals"]
   },
-  Ideen: {
-    desc: "Manchmal braucht ein Projekt erst den richtigen Bruch. Ich entwickle Kampagnenmechaniken, Narrative und unerwartete Ansätze, bevor der erste Pixel sitzt, etwa einen spontanen Reparaturstand statt eines weiteren Plakats.",
-    list: ["Konzeption", "Storytelling", "Creative Direction", "Pitch-Impulse"]
+  Objekt: {
+    desc: "Manche Ideen wollen angefasst werden. Ich entwerfe Produkte und baue Prototypen, meistens aus Holz, mit Lasercutter, Fusion und Blender. So wird aus einer flachen, steifen Platte auch mal eine Lampe.",
+    list: ["Produktdesign", "Prototypen", "3D", "Lasercutting"]
   }
 };
 

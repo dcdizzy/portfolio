@@ -4,6 +4,7 @@
     "slug": "exhibeat",
     "year": "2022 – 2024",
     "tags": [
+      "Marke",
       "Grafik"
     ],
     "cover": "assets/img/exhibeat-titelbild.jpg",
@@ -24,7 +25,7 @@
     "slug": "kerf-lampe",
     "year": "2021",
     "tags": [
-      "Ideen"
+      "Objekt"
     ],
     "cover": "assets/img/kerf-leuchte-titelbild.jpg",
     "short": "Lampe aus gelaserten Holzplatten. Durch Kerf-Cutting wird steifes Holz biegsam.",
@@ -49,8 +50,9 @@
     "slug": "resense",
     "year": "2024",
     "tags": [
-      "Ideen",
-      "Grafik"
+      "Objekt",
+      "Digital",
+      "Marke"
     ],
     "cover": "assets/img/Titelbild-ReSense_2400x2400_01.jpg",
     "short": "Meine Bachelorarbeit über das Speichern von Räumen. Damit man Omas Küche nicht nur noch einmal sieht, sondern auch riecht.",
@@ -84,8 +86,8 @@
     "slug": "entspannungskarten",
     "year": "2020",
     "tags": [
-      "Grafik",
-      "Ideen"
+      "Objekt",
+      "Grafik"
     ],
     "cover": "assets/img/entspannungskarten-titelbild.jpg",
     "short": "Eine Entspannungshilfe im Hosentaschenformat: fünf einfache Taktiken zum Runterkommen, ganz ohne Bildschirm.",
@@ -241,6 +243,7 @@
     "slug": "dampfende-wildsau",
     "year": "2019",
     "tags": [
+      "Marke",
       "Grafik"
     ],
     "cover": "assets/img/dampfende-wildsau-titelbild.jpg",
@@ -260,9 +263,9 @@
     "slug": "social-ads",
     "year": "2023 – 2025",
     "tags": [
-      "Grafik",
+      "Digital",
       "Video",
-      "Werbung"
+      "Grafik"
     ],
     "cover": "assets/img/Social-Ads_MainPic_2.png",
     "coverPosition": "70%",
@@ -273,8 +276,8 @@
     "title": "Hörzentrum Nordbayern",
     "slug": "hoerzentrum",
     "tags": [
-      "Grafik",
-      "Werbung"
+      "Marke",
+      "Grafik"
     ],
     "short": "Kampagne für das Hörzentrum Nordbayern. Lautmalerische Wörter treffen auf Fotos und eine einfache Frage.",
     "text": "„Zisch“, „Plopp“, „Quietsch“. Jedes Motiv kombiniert ein lautmalerisches Wort mit einem Foto und fragt: „Sie können es lesen, aber können Sie es hören?“ Beim Lesen hört man das Geräusch automatisch im Kopf. Ob auch in echt, ist dann die eigentliche Frage.\n\nEntstanden ist die Idee als Übung während meiner Ausbildung. Später wurde sie dem Hörzentrum gepitcht, die Zielrichtung blieb dieselbe."

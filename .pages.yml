@@ -32,12 +32,12 @@ content:
               label: Grafik
             - name: Video
               label: Video
-            - name: UX
-              label: UX
-            - name: Werbung
-              label: Werbung
-            - name: Ideen
-              label: Ideen
+            - name: Digital
+              label: Digital
+            - name: Marke
+              label: Marke
+            - name: Objekt
+              label: Objekt
       - name: cover
         label: Titelbild (Karte)
         type: image
