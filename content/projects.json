@@ -295,5 +295,11 @@
         "src": "assets/img/reflective-system-teaser.mp4"
       }
     ]
+  },
+  {
+    "title": "KI-Gorilla",
+    "slug": "ki-gorilla",
+    "year": "2025",
+    "cover": "assets/img/Titelbild-KI-Gorilla_2400x2400_01.jpg"
   }
 ]
