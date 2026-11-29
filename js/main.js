@@ -1377,12 +1377,7 @@ function md(text) {               // kleiner Markdown-Leser: Absätze, **fett**,
     return `<p>${x}</p>`;
   }).join("");
 }
-const ytId = (u) => { const r = String(u || "").match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/); return r ? r[1] : ""; };
 function mediaItem(m, i, P) {
-  const yt = ytId(m.url) || ytId(m.src);   // YouTube-Video: Link einbetten (datensparsam über youtube-nocookie)
-  const ar = String(m.ratio || "").replace(/\s/g, "").match(/^(\d+(?:[.,]\d+)?)[:\/x](\d+(?:[.,]\d+)?)$/);   // Seitenverhältnis aus dem CMS, z. B. 4:3
-  const arCss = ar ? `;aspect-ratio:${ar[1].replace(",", ".")} / ${ar[2].replace(",", ".")}` : "";
-  if (yt) return `<figure class="media__item is-embed" style="--i:${i + 2}${arCss}"><iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="${esc(m.caption || P.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></figure>`;
   const cap = m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : "";
   const cls = `media__item${m.type === "video" ? " is-video" : ""}${m.src ? "" : " is-empty"}`;
   const st = `style="--i:${i + 2}"`;
@@ -1422,14 +1417,14 @@ function fillProject(i) {
     povProject.innerHTML = LEGAL_HTML;
     POV.pal = LEGAL.palette.map(hexToRgb);
     document.title = "Rechtliches — Pascal Pampel";
-    $("#povHeadTitle").textContent = "Rechtliches";
+    $("#povHeadTitle").innerHTML = '<span class="mq">Rechtliches</span>';
     povHead.style.width = "";
     requestAnimationFrame(() => fitTitle(povProject.querySelector(".project__title")));
     povPanel.classList.remove("has-head");
     return;
   }
   const P = DATA[i]; if (!P) return;
-  $("#povHeadTitle").innerHTML = umlTitle(P.title);
+  $("#povHeadTitle").innerHTML = `<span class="mq">${umlTitle(P.title)}</span>`;
   povPanel.classList.remove("has-head");
   requestAnimationFrame(povHeadSize);
   const media = P.media && P.media.length ? P.media : [{ type: "image", src: P.cover }];
@@ -1447,7 +1442,7 @@ function fillProject(i) {
         </div>
         <div class="project__text" style="--i:3">${md(P.text)}</div>
       </aside>
-      <div class="split__media${P.media && P.media.length ? "" : " is-cover-only"}${+P.columns > 1 ? " cols-" + Math.min(3, +P.columns) : ""}">${P.cover && P.media && P.media.length ? `<figure class="media__item is-cover" style="--i:1"><img src="${esc(P.cover)}" alt="${esc(P.title)}" style="object-position:${esc(P.coverPosition || "50% 50%")}" /></figure>` : ""}${media.map((m, k) => mediaItem(m, k, P)).join("")}</div>
+      <div class="split__media${P.media && P.media.length ? "" : " is-cover-only"}">${P.cover && P.media && P.media.length ? `<figure class="media__item is-cover" style="--i:1"><img src="${esc(P.cover)}" alt="${esc(P.title)}" style="object-position:${esc(P.coverPosition || "50% 50%")}" /></figure>` : ""}${media.map((m, k) => mediaItem(m, k, P)).join("")}</div>
     </div>`;
   // Farben des Rahmens aus der Bildwelt (CMS-Palette, sonst Standard)
   if (P.palette && P.palette.length >= 4) POV.pal = P.palette.slice(0, 4).map(hexToRgb);
@@ -1537,8 +1532,27 @@ povPanel.addEventListener("click", (e) => { if (e.target.closest("[data-back]"))
 const povHeadUpd = () => {
   const t = povProject.querySelector(".project__title");
   const on = !!t && t.getBoundingClientRect().bottom < povPanel.getBoundingClientRect().top + 64;
-  if (on !== povPanel.classList.contains("has-head")) povPanel.classList.toggle("has-head", on);
+  if (on !== povPanel.classList.contains("has-head")) { povPanel.classList.toggle("has-head", on); povMarquee(); }
 };
+// Kleiner Titel zu lang für die Kopfzeile → ganz langsam hin und her laufen lassen (mit Pausen an den Enden)
+let mqAnim = null, mqDist = 0;
+function povMarquee() {
+  const el = $("#povHeadTitle"), inner = el && el.firstElementChild;
+  if (!inner) return;
+  const on = povPanel.classList.contains("has-head");
+  const d = Math.round(inner.scrollWidth - el.clientWidth);
+  if (on && d > 2 && d === mqDist && mqAnim) return;   // läuft schon passend
+  if (mqAnim) { mqAnim.cancel(); mqAnim = null; }
+  mqDist = d;
+  el.classList.toggle("is-mq", d > 2);
+  if (!on || d <= 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const move = d / 14 * 1000, hold = 1800, T = 2 * (move + hold);   // 14 px pro Sekunde
+  const o1 = hold / T, o2 = (hold + move) / T, o3 = (2 * hold + move) / T;
+  mqAnim = inner.animate([
+    { transform: "translateX(0)", offset: 0 }, { transform: "translateX(0)", offset: o1, easing: "ease-in-out" },
+    { transform: `translateX(${-d}px)`, offset: o2 }, { transform: `translateX(${-d}px)`, offset: o3, easing: "ease-in-out" },
+    { transform: "translateX(0)", offset: 1 }], { duration: T, iterations: Infinity, delay: 600 });
+}
 povPanel.addEventListener("scroll", povHeadUpd, { passive: true });
 // Kopfzeile nur so breit wie die Textspalte – die Bilder rechts bleiben frei
 const povHead = $(".pov__head");
@@ -1571,6 +1585,7 @@ function povHeadSize() {
     }
   }
   povHead.style.width = info && !one ? Math.round(info.getBoundingClientRect().right - povPanel.getBoundingClientRect().left + parseFloat(getComputedStyle(povHead).paddingLeft) * .5) + "px" : "";
+  povMarquee();
 }
 addEventListener("resize", () => { if (POV.open) povHeadSize(); });   // auch für die Pfeile im Projektinhalt
 
