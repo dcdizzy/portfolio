@@ -1377,12 +1377,17 @@ function md(text) {               // kleiner Markdown-Leser: Absätze, **fett**,
     return `<p>${x}</p>`;
   }).join("");
 }
+const ytId = (u) => { const r = String(u || "").match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/); return r ? r[1] : ""; };
 function mediaItem(m, i, P) {
+  const yt = ytId(m.url) || ytId(m.src);   // YouTube-Video: Link einbetten (datensparsam über youtube-nocookie)
+  const ar = String(m.ratio || "").replace(/\s/g, "").match(/^(\d+(?:[.,]\d+)?)[:\/x](\d+(?:[.,]\d+)?)$/);   // Seitenverhältnis aus dem CMS, z. B. 4:3
+  const arCss = ar ? `;aspect-ratio:${ar[1].replace(",", ".")} / ${ar[2].replace(",", ".")}` : "";
+  if (yt) return `<figure class="media__item is-embed" style="--i:${i + 2}${arCss}"><iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="${esc(m.caption || P.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></figure>`;
   const cap = m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : "";
   const cls = `media__item${m.type === "video" ? " is-video" : ""}${m.src ? "" : " is-empty"}`;
   const st = `style="--i:${i + 2}"`;
   if (!m.src) return `<figure class="${cls}" ${st}>${cap || "<figcaption>Platzhalter</figcaption>"}</figure>`;
-  if (m.type === "video") return `<figure class="${cls}" ${st}><video src="${esc(m.src)}" playsinline muted loop autoplay preload="metadata"></video>${cap}</figure>`;
+  if (m.type === "video") return `<figure class="${cls}" ${st}><video src="${esc(m.src)}" playsinline muted loop autoplay controls preload="metadata"></video>${cap}</figure>`;
   return `<figure class="${cls}" ${st}><img src="${esc(m.src)}" alt="${esc(m.caption || P.title)}" loading="${i ? "lazy" : "eager"}" />${cap}</figure>`;
 }
 // „Rechtliches" nutzt dasselbe Overlay wie die Projekte – nur mit schwarz-weißem Verlauf
@@ -1442,7 +1447,7 @@ function fillProject(i) {
         </div>
         <div class="project__text" style="--i:3">${md(P.text)}</div>
       </aside>
-      <div class="split__media${P.media && P.media.length ? "" : " is-cover-only"}">${P.cover && P.media && P.media.length ? `<figure class="media__item is-cover" style="--i:1"><img src="${esc(P.cover)}" alt="${esc(P.title)}" style="object-position:${esc(P.coverPosition || "50% 50%")}" /></figure>` : ""}${media.map((m, k) => mediaItem(m, k, P)).join("")}</div>
+      <div class="split__media${P.media && P.media.length ? "" : " is-cover-only"}${+P.columns > 1 ? " cols-" + Math.min(3, +P.columns) : ""}">${P.cover && P.media && P.media.length ? `<figure class="media__item is-cover" style="--i:1"><img src="${esc(P.cover)}" alt="${esc(P.title)}" style="object-position:${esc(P.coverPosition || "50% 50%")}" /></figure>` : ""}${media.map((m, k) => mediaItem(m, k, P)).join("")}</div>
     </div>`;
   // Farben des Rahmens aus der Bildwelt (CMS-Palette, sonst Standard)
   if (P.palette && P.palette.length >= 4) POV.pal = P.palette.slice(0, 4).map(hexToRgb);

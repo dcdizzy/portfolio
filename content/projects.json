@@ -291,7 +291,8 @@
     "cover": "assets/img/Titelbild-Reflective-System-Teaser_2400x2400_01.jpg",
     "media": [
       {
-        "type": "video"
+        "type": "video",
+        "src": "assets/img/reflective-system-teaser.mp4"
       }
     ]
   }
