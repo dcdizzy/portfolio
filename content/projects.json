@@ -93,8 +93,15 @@
     "tags": [
       "Video"
     ],
+    "cover": "assets/img/alles-nur-schein-titelbild.jpg",
     "short": "Ein Video aus dem Studium zur Frage „Was kann Design?“. Meine Antwort: den Geldschein.",
-    "text": "Im Modul Cast sollten wir mit einem Video zeigen, was Design kann. Meine Antwort war der Geldschein. Ästhetik, Funktion und Sicherheit stecken in kaum einem anderen Objekt so dicht beieinander.\n\nText, Moderation und Postproduktion kamen von mir. Das Moderieren war schwieriger als gedacht, ohne Brille und mit der nächsten Zeile im Kopf zwischen jedem Take. Das Video sollte nicht nur informieren, sondern auch unterhalten. Gelernt habe ich vor allem eins: Einen Greenscreen sollte man ordentlich ausleuchten."
+    "text": "Im Modul Cast sollten wir mit einem Video zeigen, was Design kann. Meine Antwort war der Geldschein. Ästhetik, Funktion und Sicherheit stecken in kaum einem anderen Objekt so dicht beieinander.\n\nText, Moderation und Postproduktion kamen von mir. Das Moderieren war schwieriger als gedacht, ohne Brille und mit der nächsten Zeile im Kopf zwischen jedem Take. Das Video sollte nicht nur informieren, sondern auch unterhalten. Gelernt habe ich vor allem eins: Einen Greenscreen sollte man ordentlich ausleuchten.",
+    "media": [
+      {
+        "type": "youtube",
+        "url": "https://www.youtube.com/watch?v=EUNQqdJx6YE"
+      }
+    ]
   },
   {
     "title": "Pfand 2.0",

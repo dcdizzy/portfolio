@@ -67,9 +67,14 @@ content:
                   label: Bild
                 - name: video
                   label: Video
+                - name: youtube
+                  label: YouTube-Video
           - name: src
             label: Datei
             type: file
+          - name: url
+            label: YouTube-Link (nur bei Art „YouTube-Video“)
+            type: string
           - name: caption
             label: Bildunterschrift (optional)
             type: string

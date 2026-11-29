@@ -1377,7 +1377,10 @@ function md(text) {               // kleiner Markdown-Leser: Absätze, **fett**,
     return `<p>${x}</p>`;
   }).join("");
 }
+const ytId = (u) => { const r = String(u || "").match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/); return r ? r[1] : ""; };
 function mediaItem(m, i, P) {
+  const yt = ytId(m.url) || ytId(m.src);   // YouTube-Video: Link einbetten (datensparsam über youtube-nocookie)
+  if (yt) return `<figure class="media__item is-embed" style="--i:${i + 2}"><iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="${esc(m.caption || P.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></figure>`;
   const cap = m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : "";
   const cls = `media__item${m.type === "video" ? " is-video" : ""}${m.src ? "" : " is-empty"}`;
   const st = `style="--i:${i + 2}"`;
