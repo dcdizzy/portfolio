@@ -10,7 +10,7 @@
   <script>setTimeout(function () { document.documentElement.classList.add("is-ready"); }, 5000);</script>
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=115" />
+  <link rel="stylesheet" href="css/style.css?v=116" />
 </head>
 <body>
 
@@ -94,16 +94,14 @@
     <div class="ueber__body">
     <div class="ueber__cols">
       <div class="ueber__col reveal">
-        <p>Ich bin Pascal, 30 Jahre alt und wohne derzeit in Nürnberg. Ich bin ausgebildeter Mediengestalter und habe einen Bachelor in Design. Erfahrung durfte ich in Agenturen verschiedener Größe, Start-ups und freien Projekten sammeln.</p>
-        <p>Gestaltung orientiert sich für mich an der Logik und Ästhetik der Natur und lebt im Spannungsfeld des Gewohnten und des kontrollierten Bruchs.</p>
+        <p>Mich hat schon immer fasziniert, wie Dinge aussehen, wie sie sich anfühlen und was sie mit einem machen. Während andere gezockt haben, habe ich als Teenager Photoshop erkundet.</p>
+        <p>In der Mediengestalterausbildung bei einer großen Agentur habe ich das Handwerk gelernt. Doch mich interessiert nicht nur das „Wie“, sondern vor allem das „Warum“. Also habe ich ein Designstudium drangehängt: Design Thinking, andere Formen der Gestaltung und Zeit, meinen Stil zu finden. Seitdem sammle ich Erfahrung in Anstellungen und freien Aufträgen.</p>
       </div>
       <div class="ueber__col reveal">
-        <p>Ich arbeite multidisziplinär und bewusst breit gefächert. Mit Wurzeln im Grafikdesign und Erfahrung in Schnitt, Animation und Musik ermöglichen mir moderne Werkzeuge und KI eine flexible Herangehensweise, ohne den Fokus auf Qualität und inhaltliche Substanz zu verlieren.</p>
-        <p>Derzeit bilde ich mich im Bereich Webdesign und generativ Node-basierter Animation weiter.</p>
+        <p>Ich denke in Systemen. Dinge sollen auf der Metaebene Sinn ergeben und sich in ihrer Form zeigen, egal ob für den kleinen Indiemusiker oder das Unternehmen. Mein Stil verbindet organische, farbenfrohe Texturen mit minimalistischer Symbolik.</p>
       </div>
       <div class="ueber__col reveal">
-        <p>Gern arbeite ich eigenverantwortlich, schätze aber auch sehr das kreative Zusammenspiel im Team. Aus mehreren Jahren freiberuflicher Tätigkeit bin ich es gewohnt, Projekte selbstständig zu strukturieren und verantwortungsbewusst umzusetzen.</p>
-        <p>Neue Software oder Werkzeuge schrecken mich nicht ab, ich probiere und experimentiere gerne. Rund drei Viertel meines Besitzes sind übrigens gebraucht und selbst aufgearbeitet.</p>
+        <p>Zwischen den Stühlen habe ich es mir bequem gemacht: Altes und Neues, Ordnung und Chaos, Verspieltheit und Professionalität. In der analogen wie der digitalen Welt fühle ich mich zu Hause. Den Anspruch des Analogen bringe ich ins Digitale und ergänze ihn mit technischem Know-how und modernen Technologien. Gegensätze schrecken mich nicht ab, im Gegenteil. Gerade die kleinen Ungereimtheiten, Ecken und Kanten geben dem Leben seine Würze und heben Gestaltung von der Masse ab.</p>
       </div>
     </div>
     <figure class="ueber__banner is-placeholder" id="ueberBanner">
@@ -203,7 +201,7 @@
         const r = await fetch("content/projects.json", { cache: "no-store" });
         if (r.ok) { const d = await r.json(); window.PP_DATA = { projects: Array.isArray(d) ? d : (d.projects || []) }; }
       } catch (e) {}
-      const s = document.createElement("script"); s.src = "js/main.js?v=115"; document.body.appendChild(s);
+      const s = document.createElement("script"); s.src = "js/main.js?v=116"; document.body.appendChild(s);
     })();
   </script>
 </body>
