@@ -10,7 +10,7 @@
   <script>setTimeout(function () { document.documentElement.classList.add("is-ready"); }, 5000);</script>
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=116" />
+  <link rel="stylesheet" href="css/style.css?v=117" />
 </head>
 <body>
 
@@ -94,14 +94,13 @@
     <div class="ueber__body">
     <div class="ueber__cols">
       <div class="ueber__col reveal">
-        <p>Mich hat schon immer fasziniert, wie Dinge aussehen, wie sie sich anfühlen und was sie mit einem machen. Während andere gezockt haben, habe ich als Teenager Photoshop erkundet.</p>
-        <p>In der Mediengestalterausbildung bei einer großen Agentur habe ich das Handwerk gelernt. Doch mich interessiert nicht nur das „Wie“, sondern vor allem das „Warum“. Also habe ich ein Designstudium drangehängt: Design Thinking, andere Formen der Gestaltung und Zeit, meinen Stil zu finden. Seitdem sammle ich Erfahrung in Anstellungen und freien Aufträgen.</p>
+        <p>Mich hat schon immer fasziniert, wie Dinge aussehen, sich anfühlen und was sie mit einem machen. Als andere gezockt haben, habe ich Photoshop erkundet.</p>
       </div>
       <div class="ueber__col reveal">
-        <p>Ich denke in Systemen. Dinge sollen auf der Metaebene Sinn ergeben und sich in ihrer Form zeigen, egal ob für den kleinen Indiemusiker oder das Unternehmen. Mein Stil verbindet organische, farbenfrohe Texturen mit minimalistischer Symbolik.</p>
+        <p>Ich denke in Systemen. Gestaltung soll auf der Metaebene Sinn ergeben, egal ob für den Indiemusiker oder das Unternehmen. Mein Stil: organische, farbenfrohe Texturen und minimalistische Symbolik.</p>
       </div>
       <div class="ueber__col reveal">
-        <p>Zwischen den Stühlen habe ich es mir bequem gemacht: Altes und Neues, Ordnung und Chaos, Verspieltheit und Professionalität. In der analogen wie der digitalen Welt fühle ich mich zu Hause. Den Anspruch des Analogen bringe ich ins Digitale und ergänze ihn mit technischem Know-how und modernen Technologien. Gegensätze schrecken mich nicht ab, im Gegenteil. Gerade die kleinen Ungereimtheiten, Ecken und Kanten geben dem Leben seine Würze und heben Gestaltung von der Masse ab.</p>
+        <p>Zwischen den Stühlen habe ich es mir bequem gemacht: Alt und Neu, Ordnung und Chaos, analog und digital. Den Anspruch des Analogen bringe ich ins Digitale, ergänzt durch technisches Know-how. Gerade die Ecken und Kanten heben Gestaltung von der Masse ab.</p>
       </div>
     </div>
     <figure class="ueber__banner is-placeholder" id="ueberBanner">
@@ -201,7 +200,7 @@
         const r = await fetch("content/projects.json", { cache: "no-store" });
         if (r.ok) { const d = await r.json(); window.PP_DATA = { projects: Array.isArray(d) ? d : (d.projects || []) }; }
       } catch (e) {}
-      const s = document.createElement("script"); s.src = "js/main.js?v=116"; document.body.appendChild(s);
+      const s = document.createElement("script"); s.src = "js/main.js?v=117"; document.body.appendChild(s);
     })();
   </script>
 </body>
