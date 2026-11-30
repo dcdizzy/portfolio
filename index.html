@@ -10,7 +10,7 @@
   <script>setTimeout(function () { document.documentElement.classList.add("is-ready"); }, 5000);</script>
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=117" />
+  <link rel="stylesheet" href="css/style.css?v=120" />
 </head>
 <body>
 
@@ -94,13 +94,13 @@
     <div class="ueber__body">
     <div class="ueber__cols">
       <div class="ueber__col reveal">
-        <p>Mich hat schon immer fasziniert, wie Dinge aussehen, sich anfühlen und was sie mit einem machen. Als andere gezockt haben, habe ich Photoshop erkundet.</p>
+        <p>Es hat mich schon immer fasziniert, wie Dinge aussehen, sich anfühlen, was sie mit einem machen. Dabei bin ich immer auf der Suche nach dem „Warum“.</p>
       </div>
       <div class="ueber__col reveal">
-        <p>Ich denke in Systemen. Gestaltung soll auf der Metaebene Sinn ergeben, egal ob für den Indiemusiker oder das Unternehmen. Mein Stil: organische, farbenfrohe Texturen und minimalistische Symbolik.</p>
+        <p>Ich denke in Systemen. Ich möchte, dass Dinge auf Metaebenen Sinn ergeben und sich in ihrer oberflächlichen Form manifestieren. Egal ob kleiner Indiemusiker oder Unternehmen. Mein Stil ist geprägt von organischen, farbenfrohen Texturen und minimalistischer Symbolik.</p>
       </div>
       <div class="ueber__col reveal">
-        <p>Zwischen den Stühlen habe ich es mir bequem gemacht: Alt und Neu, Ordnung und Chaos, analog und digital. Den Anspruch des Analogen bringe ich ins Digitale, ergänzt durch technisches Know-how. Gerade die Ecken und Kanten heben Gestaltung von der Masse ab.</p>
+        <p>Ich habe es mir zwischen den Stühlen bequem gemacht. Altes und Neues. Ordnung und Chaos. Verspieltheit und Professionalität. Analog und Digital: In beiden Welten fühle ich mich zu Hause, bringe den Anspruch des Analogen ins Digitale und ergänze ihn mit technischem Know-how und modernen Technologien. Es sind gerade die kleinen Ungereimtheiten, Ecken und Kanten, die dem Leben erst die Würze geben und Gestaltung von der Masse abheben.</p>
       </div>
     </div>
     <figure class="ueber__banner is-placeholder" id="ueberBanner">
@@ -200,7 +200,7 @@
         const r = await fetch("content/projects.json", { cache: "no-store" });
         if (r.ok) { const d = await r.json(); window.PP_DATA = { projects: Array.isArray(d) ? d : (d.projects || []) }; }
       } catch (e) {}
-      const s = document.createElement("script"); s.src = "js/main.js?v=117"; document.body.appendChild(s);
+      const s = document.createElement("script"); s.src = "js/main.js?v=120"; document.body.appendChild(s);
     })();
   </script>
 </body>

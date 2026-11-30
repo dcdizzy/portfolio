@@ -555,11 +555,14 @@ function stepScroll(now) {          // läuft am Anfang jedes Frames, vor dem Le
     if (Math.abs(scrollY - SNAP.to) < 1.5 || now - SNAP.t0 > SNAP.dur + 1200) { SNAP.on = SNAP.native = false; SNAP.rest = Math.round(scrollY); }
     return;
   }
+  // hat jemand anderes gescrollt (z. B. Scrollbalken in Firefox, dort gibt es kein Klick-Ereignis)? → Gleiten sofort abgeben
+  if (SNAP.wrote !== undefined && Math.abs(scrollY - Math.min(SNAP.wrote, maxScroll())) > 3) { SNAP.on = false; SNAP.wrote = undefined; SNAP.ext = performance.now(); return; }
   const t = Math.min(1, (now - SNAP.t0) / SNAP.dur);
-  window.scrollTo(0, Math.round(SNAP.from + (SNAP.to - SNAP.from) * glideCurve(t, SNAP.m0)));
-  if (t >= 1) { SNAP.on = false; SNAP.rest = SNAP.to; }
+  SNAP.wrote = Math.round(SNAP.from + (SNAP.to - SNAP.from) * glideCurve(t, SNAP.m0));
+  window.scrollTo(0, SNAP.wrote);
+  if (t >= 1) { SNAP.on = false; SNAP.rest = SNAP.to; SNAP.wrote = undefined; }
 }
-const stopGlide = () => { if (SNAP.on && SNAP.native) window.scrollTo({ top: scrollY, behavior: "instant" }); SNAP.on = SNAP.native = false; };
+const stopGlide = () => { if (SNAP.on && SNAP.native) window.scrollTo({ top: scrollY, behavior: "instant" }); SNAP.on = SNAP.native = false; SNAP.wrote = undefined; };
 const scrollToY = (y, { immediate = false } = {}) => {
   if (immediate) { stopGlide(); window.scrollTo({ top: y, behavior: "instant" }); SNAP.rest = y; }
   else if (COARSE) window.scrollTo({ top: y, behavior: "smooth" });   // Handy: Browser scrollt und rastet selbst ein
@@ -595,11 +598,24 @@ function settle() {
   }
   glideTo(target);
 }
+// Scrollbalken: solange er gezogen wird, nicht einrasten (sonst zerrt das Gleiten gegen die Maus)
+let barDrag = false, lastKey = 0;
 addEventListener("scroll", () => {
   if (COARSE || SNAP.on || TOUCH.drag) return;   // eigenes Gleiten/Ziehen – abgebrochen wird nur durch echte Eingaben
-  clearTimeout(SNAP.timer); SNAP.timer = setTimeout(settle, 80);
+  clearTimeout(SNAP.timer);
+  if (barDrag) return;
+  // Scrollen ohne Mausrad/Taste (Scrollbalken in Firefox, Suche …): erst einrasten, wenn es eine Weile ruhig ist
+  const now = performance.now(), ext = now - lastWheel > 250 && now - lastKey > 600;
+  SNAP.timer = setTimeout(settle, ext ? 650 : 80);
 }, { passive: true });
-addEventListener("pointerdown", (e) => { if (SNAP.on && e.pointerType === "mouse" && e.target === document.documentElement) stopGlide(); }, { passive: true });
+addEventListener("pointerdown", (e) => {
+  if (e.pointerType !== "mouse" || e.target !== document.documentElement) return;
+  if (SNAP.on) stopGlide();
+  if (e.clientX >= document.documentElement.clientWidth) barDrag = true;   // Klick auf den Scrollbalken (Chrome, Safari)
+}, { passive: true });
+const barRelease = () => { if (barDrag) { barDrag = false; clearTimeout(SNAP.timer); SNAP.timer = setTimeout(settle, 120); } };
+addEventListener("pointerup", barRelease, { passive: true });
+addEventListener("mousemove", (e) => { if (barDrag && !e.buttons) barRelease(); }, { passive: true });   // falls das Loslassen nicht gemeldet wird
 let lastWheel = 0, lastWheelAbs = 0;
 addEventListener("wheel", (e) => {
   const a = Math.abs(e.deltaY), now = performance.now();
@@ -610,7 +626,7 @@ addEventListener("wheel", (e) => {
   }
   lastWheel = now; lastWheelAbs = a;
 }, { passive: false });
-addEventListener("keydown", (e) => { if (SNAP.on && /^(Arrow|Page|Home|End| )/.test(e.key)) stopGlide(); });
+addEventListener("keydown", (e) => { if (/^(Arrow|Page|Home|End| )/.test(e.key)) { lastKey = performance.now(); if (SNAP.on) stopGlide(); } });
 
 /* ---------- Handy: Finger ---------- */
 const TOUCHUI = matchMedia("(pointer: coarse)").matches;
@@ -946,6 +962,27 @@ function fitTitle(el) {
   const fs = parseFloat(getComputedStyle(el).fontSize), w = el.scrollWidth, cw = el.clientWidth;
   if (w > cw + 1) el.style.fontSize = Math.floor(fs * cw / w * 0.98 * 10) / 10 + "px";
 }
+// Kartentitel: alle gleich groß. Passt das längste nicht trennbare Wortstück einer Karte nicht in die Breite,
+// werden ALLE Titel gemeinsam verkleinert (nicht nur der eine) – gemessen an allen Karten, auch ausgefilterten
+function fitCardTitles() {
+  const ref = cards.find((c) => c.offsetParent)?.querySelector(".card__title");
+  if (!ref || !ref.clientWidth) return;
+  track.style.removeProperty("--ctfs");
+  const cs = getComputedStyle(ref), fs = parseFloat(cs.fontSize), cw = ref.clientWidth;
+  const probe = document.createElement("span");
+  probe.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font:${cs.font};letter-spacing:${cs.letterSpacing};text-transform:uppercase`;
+  document.body.appendChild(probe);
+  let need = Infinity;
+  for (const c of cards) {
+    const t = c.querySelector(".card__title").textContent;
+    for (const seg of t.split(/[\s\u00AD]+/)) {             // Umbruch nur an Leerzeichen und Wortfugen (mit Trennstrich)
+      probe.textContent = seg + "-";
+      if (probe.offsetWidth > cw) need = Math.min(need, fs * cw / probe.offsetWidth * 0.98);
+    }
+  }
+  probe.remove();
+  if (need < Infinity) track.style.setProperty("--ctfs", Math.floor(need * 10) / 10 + "px");
+}
 const secWork = $("#arbeiten"), track = $("#track"), trackWrap = $("#trackWrap");
 track.innerHTML = PROJECTS.map((p, i) => `
   <article class="card" data-tags="${p.tags.join(",")}">
@@ -994,7 +1031,7 @@ function sizeCards() {
     track.style.setProperty("--ch", ch + "px");
     track.style.setProperty("--cw", Math.round(ch * 400 / 615) + "px");
   }
-  requestAnimationFrame(() => cards.forEach((c) => fitTitle(c.querySelector(".card__title"))));
+  requestAnimationFrame(fitCardTitles);
   work.gap = VW < 900 ? 18 : 20;
   track.style.gap = work.gap + "px";
   const cw = parseFloat(track.style.getPropertyValue("--cw")) || 400;
