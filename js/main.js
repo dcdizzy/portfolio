@@ -53,6 +53,10 @@ const damp = (a, b, k, dt) => lerp(a, b, 1 - Math.exp(-k * dt));
 // Breite immer vom sichtbaren Bereich (clientWidth), nie innerWidth: am Handy kann innerWidth durch zu breiten Inhalt
 // mitwachsen → alles wird nach dieser falschen Breite bemessen und die Seite lässt sich seitlich verschieben
 const vpW = () => document.documentElement.clientWidth || innerWidth;
+// Umbruchpunkte exakt wie im CSS abfragen: bei Browser-Zoom ist die Fensterbreite krumm (z. B. 900,8px) –
+// die gerundete Pixelbreite hat dann eine andere Ansicht gewählt als das CSS → leere Kartenreihe
+const mqMob = matchMedia("(max-width: 900px)"), mqSmall = matchMedia("(max-width: 600px)");
+const isMob = () => mqMob.matches, isSmall = () => mqSmall.matches;
 // sichtbare Höhe: am Handy kann die Browserleiste über der Seite liegen → die kleinere von beiden nehmen
 // Handy (Touch): feste Höhe = Fenster MIT eingeblendeter Browserleiste (100svh). Bleibt beim Ein-/Ausblenden der Leiste gleich →
 // nichts wird während des Scrollens neu vermessen (das hat geruckelt)
@@ -694,7 +698,7 @@ const descEl = $("#serviceDesc"), listEl = $("#serviceList"), leistBody = $(".le
 function fitUeber() {
   const el = $(".ueber__body .ueber__cols"); if (!el) return;
   el.style.fontSize = "";
-  if (VW <= 900) return;
+  if (isMob()) return;
   const need = () => { const k = el.children, a = k[0].getBoundingClientRect(), b = k[k.length - 1].getBoundingClientRect(); return b.bottom - a.top; };
   let fs = 19;
   while (fs > 12 && need() > el.clientHeight + 1) { fs -= .5; el.style.fontSize = fs + "px"; }
@@ -840,7 +844,7 @@ function sizeSlots() {
   const pw = Math.floor(Math.min(143, (avail - 4 * gp) / 5));
   document.documentElement.style.setProperty("--pw", pw + "px");
   // Schriftgröße der Filterpillen (wie in updateChips) → Kategorie-Pillen der Karten gleich groß
-  document.documentElement.style.setProperty("--pillfs", Math.min(18, pw / (VW < 600 ? 5.1 : 6.6)).toFixed(1) + "px");
+  document.documentElement.style.setProperty("--pillfs", Math.min(18, pw / (isSmall() ? 5.1 : 6.6)).toFixed(1) + "px");
 }
 const lerpRect = (a, b, t) => ({ left: lerp(a.left, b.left, t), top: lerp(a.top, b.top, t), width: lerp(a.width, b.width, t), height: lerp(a.height, b.height, t) });
 
@@ -927,7 +931,7 @@ function updateChips(dt) {
       c.label.style.opacity = lab.toFixed(3);
       // Schriftgröße: in Ruhe echte Größe (scharf); in Bewegung feste Grundgröße + Skalierung auf der Grafikkarte –
       // sonst müsste die Schrift in jedem Bild neu gerendert werden (das hat beim Übergang Kreise → Pillen gehakt)
-      const fs = Math.min(lerp(20, 18, e3), R.width / lerp(5.6, VW < 600 ? 5.1 : 6.6, clamp(e3)));   // Handy: Schrift in den Pillen größer
+      const fs = Math.min(lerp(20, 18, e3), R.width / lerp(5.6, isSmall() ? 5.1 : 6.6, clamp(e3)));   // Handy: Schrift in den Pillen größer
       if (settled) {
         const f = fs.toFixed(1);
         if (c._fs !== f) { c._fs = f; c.el.style.fontSize = f + "px"; }
@@ -972,16 +976,25 @@ function fitCardTitles() {
   const probe = document.createElement("span");
   probe.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font:${cs.font};letter-spacing:${cs.letterSpacing};text-transform:uppercase`;
   document.body.appendChild(probe);
+  // Untergrenze: kleiner als das werden die Titel nie (sonst winzig neben der Nav). Ein Titel, dessen Wort dann
+  // immer noch nicht passt, darf ausnahmsweise mitten im Wort trennen (Klasse is-long)
+  const MIN = Math.min(fs, isMob() ? 18 : 20);
   let need = Infinity;
+  const segW = new Map();
   for (const c of cards) {
     const t = c.querySelector(".card__title").textContent;
+    let w = 0;
     for (const seg of t.split(/[\s\u00AD]+/)) {             // Umbruch nur an Leerzeichen und Wortfugen (mit Trennstrich)
       probe.textContent = seg + "-";
-      if (probe.offsetWidth > cw) need = Math.min(need, fs * cw / probe.offsetWidth * 0.98);
+      w = Math.max(w, probe.offsetWidth);
     }
+    segW.set(c, w);
+    if (w > cw) need = Math.min(need, fs * cw / w * 0.98);
   }
   probe.remove();
-  if (need < Infinity) track.style.setProperty("--ctfs", Math.floor(need * 10) / 10 + "px");
+  const size = Math.max(MIN, need < Infinity ? Math.floor(need * 10) / 10 : fs);
+  if (need < Infinity) track.style.setProperty("--ctfs", size + "px");
+  for (const c of cards) c.querySelector(".card__title").classList.toggle("is-long", segW.get(c) * size / fs > cw);
 }
 const secWork = $("#arbeiten"), track = $("#track"), trackWrap = $("#trackWrap");
 track.innerHTML = PROJECTS.map((p, i) => `
@@ -1007,8 +1020,11 @@ function sizeCards() {
   const EDGE = Math.round($(".nav__brand").getBoundingClientRect().top) || 40;
   document.documentElement.style.setProperty("--edge", EDGE + "px");
   const above = trackWrap.getBoundingClientRect().top - secWork.getBoundingClientRect().top;   // Abschnitt beginnt oben am Bildschirm
-  if (VW < 900) {                                    // Handy: Karten füllen den Screen, Text darunter
+  if (isMob()) {                                     // Handy: Karten füllen den Screen, Text darunter
     track.style.setProperty("--ch", "auto");
+    // schmales, aber queres Fenster (z. B. Desktop mit Zoom): quadratische Bilder → breitere Karten, Titel bleiben lesbar groß
+    const ar = VW > VH ? 1 : .8;
+    track.style.setProperty("--car", ar === 1 ? "1 / 1" : "4 / 5");
     const icon = $(".nav__icons a"), ir = icon ? icon.getBoundingClientRect() : { top: 50 };
     const edge = Math.max(24, ir.top);                // Abstand Icons ↔ oberer Rand
     let cw = Math.round(Math.min(230, VW * .58));
@@ -1016,14 +1032,14 @@ function sizeCards() {
       track.style.setProperty("--cw", cw + "px");
       const infoH = Math.max(...cards.map((c) => c.querySelector(".card__info").offsetHeight));
       const mediaH = VH - EDGE - above - infoH;
-      cw = Math.round(clamp(mediaH * .8, 170, VW * .8));
+      cw = Math.round(clamp(mediaH * ar, ar === 1 ? 210 : 170, VW * .8));
     }
     track.style.setProperty("--cw", cw + "px");
     // nachmessen: die Karten samt Text müssen in den Screen passen (Text bricht bei schmaleren Karten länger um)
     for (let pass = 0; pass < 4; pass++) {
       const over = trackWrap.getBoundingClientRect().bottom - secWork.getBoundingClientRect().top - (VH - EDGE);
-      if (over <= 0 || cw <= 150) break;
-      cw = Math.max(150, Math.round(cw - over / 1.25 - 4));
+      if (over <= 0 || cw <= (ar === 1 ? 190 : 150)) break;
+      cw = Math.max(ar === 1 ? 190 : 150, Math.round(cw - over * ar - 4));
       track.style.setProperty("--cw", cw + "px");
     }
   } else {
@@ -1032,7 +1048,7 @@ function sizeCards() {
     track.style.setProperty("--cw", Math.round(ch * 400 / 615) + "px");
   }
   requestAnimationFrame(fitCardTitles);
-  work.gap = VW < 900 ? 18 : 20;
+  work.gap = isMob() ? 18 : 20;
   track.style.gap = work.gap + "px";
   const cw = parseFloat(track.style.getPropertyValue("--cw")) || 400;
 }
@@ -1186,7 +1202,7 @@ function alignLegal() {
   const l = $(".footer__links"), g = $(".footer__legal"); if (!l || !g) return;
   // Desktop: Kontaktangaben (und die Zeile unter dem Namen) beginnen genau unter „Leistungen" in der Nav
   const nl = $(".nav__links a"), top = $(".footer__top");
-  if (nl && top && getComputedStyle(nl.parentElement).display !== "none" && VW > 900) {
+  if (nl && top && getComputedStyle(nl.parentElement).display !== "none" && !isMob()) {
     const x = layoutLeft(nl) - layoutLeft(top) - parseFloat(getComputedStyle(top).paddingLeft);
     l.style.marginLeft = Math.max(0, x).toFixed(1) + "px";
   } else l.style.marginLeft = "";
