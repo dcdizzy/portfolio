@@ -269,8 +269,17 @@
     ],
     "cover": "assets/img/Social-Ads_MainPic_2.png",
     "coverPosition": "70%",
-    "short": "Static und Motion für Social Ads bei Crew69, stilbezirk und freelance. Konzept, Text, Dreh und Post aus einer Hand.",
-    "text": "Bei Crew69 habe ich mehrere Kunden betreut, die regelmäßig mit statischem und bewegtem Content versorgt werden wollten. Konzept, Text, Dreh, Postproduktion. Alles aus einer Hand. Später kamen Projekte bei stilbezirk und als Freelancer dazu.\n\nBesonders stolz bin ich auf ivvi, einen Kunden, den ich allein betreut habe. Die Themen waren meist eher wenig appetitlich. Trotzdem ist es gelungen, dem Ganzen eine Wertigkeit zu geben, die man nicht unbedingt erwartet.\n\nDie Bandbreite reichte vom Luxus-Retreat bis zum Durchfall verhindernden Nahrungsergänzungsmittel für Hunde. Oft mit wenig Ausgangsmaterial, aber immer mit dem selbst gesteckten Ziel, das Beste rauszuholen."
+    "short": "Social Ads und Kampagnenvideos bei Crew69 und stilbezirk, unter anderem für Dynafit und die HUK-Coburg. Konzept bis Post aus einer Hand.",
+    "text": "Bei Crew69 habe ich mehrere Kunden betreut, die regelmäßig mit statischem und bewegtem Content versorgt werden wollten. Konzept, Text, Dreh, Postproduktion. Alles aus einer Hand. Besonders stolz bin ich auf ivvi, einen Kunden, den ich allein betreut habe. Die Themen waren meist eher wenig appetitlich. Trotzdem ist es gelungen, dem Ganzen eine Wertigkeit zu geben, die man nicht unbedingt erwartet.\n\nBei stilbezirk wurden die Namen größer. Für Dynafit habe ich den Teaser zum Reflective System geschnitten, eigentlich als Nebenprojekt gedacht. Der Kunde wollte weg vom biederen Image, hin zu etwas Urbanerem. Aus eher mittelmäßigem Material ist mehr geworden als erwartet, obwohl ich dafür zum ersten Mal mit Final Cut gearbeitet habe.\n\nFür die HUK-Coburg kam das Konzept von mir, umgesetzt habe ich es mit KI: Tiere in Versicherungssituationen, hier ein Gorilla. Die Herausforderung war, dass Bild und Ton zusammenpassen und am Ende alles aus einem Guss aussieht.\n\nDie Bandbreite reichte vom Luxus-Retreat bis zum Durchfall verhindernden Nahrungsergänzungsmittel für Hunde. Oft mit wenig Ausgangsmaterial, aber immer mit dem selbst gesteckten Ziel, das Beste rauszuholen.",
+    "media": [
+      {
+        "type": "video",
+        "src": "assets/img/reflective-system-teaser.mp4"
+      },
+      {
+        "src": "assets/img/Titelbild-KI-Gorilla_2400x2400_01.jpg"
+      }
+    ]
   },
   {
     "title": "Shadows in the Attic",
@@ -281,27 +290,5 @@
     "cover": "assets/img/shadows-in-the-attic-titelbild.jpg",
     "short": "Drei Plattencover für eine fiktive Band, die zusammen eine Serie ergeben.",
     "text": "Shadows in the Attic gibt es nicht. Die Cover schon. Für die fiktive Band habe ich drei Plattencover gestaltet, die aufeinander aufbauen und zusammen eine Serie ergeben."
-  },
-  {
-    "title": "Reflective System Teaser",
-    "slug": "reflective-system",
-    "year": "2025",
-    "tags": [
-      "Video"
-    ],
-    "cover": "assets/img/Titelbild-Reflective-System-Teaser_2400x2400_02-1.jpg",
-    "media": [
-      {
-        "type": "video",
-        "src": "assets/img/reflective-system-teaser.mp4"
-      }
-    ]
-  },
-  {
-    "title": "KI-Gorilla",
-    "slug": "ki-gorilla",
-    "year": "2025",
-    "cover": "assets/img/Titelbild-KI-Gorilla_2400x2400_01.jpg",
-    "tags": []
   }
 ]
