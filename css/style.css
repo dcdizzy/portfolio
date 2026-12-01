@@ -59,13 +59,7 @@ img { display: block; max-width: 100%; }
 
 .nav__links { display: flex; gap: 2.6em; }
 .nav__links a { position: relative; transition: color .3s; }
-.nav__links a::after {
-  content: ""; position: absolute; left: 0; right: 3.6px; bottom: -7px; height: 1px;
-  background: currentColor; transform: scaleX(0); transform-origin: right;
-  transition: transform .5s var(--ease-out);
-}
-.nav__links a:hover { color: #fff; }
-.nav__links a:hover::after { transform: scaleX(1); transform-origin: left; }
+.nav__links a:hover { color: #fff; }   /* Hover: nur heller, kein Strich */
 .nav__line {
   height: 1px; background: var(--line);
   transform-origin: 50% 50%; transition: opacity .6s, transform 1.5s var(--ease-out);
@@ -354,12 +348,8 @@ body:not(.is-loaded) .nav__links, body:not(.is-loaded) .nav__icons { opacity: 0;
 
 .footer__links { list-style: none; grid-column: 3; }
 .footer__links a { position: relative; display: inline-block; }
-.footer__links a::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor;
-  transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease-out);
-}
-.footer__links a:hover { color: #fff; }
-.footer__links a:hover::after { transform: scaleX(1); transform-origin: left; }
+.footer__links a { transition: color .3s; }
+.footer__links a:hover { color: #fff; }   /* Hover: nur heller, kein Strich */
 
 .wordmark {
   display: block; width: calc(100% - 2 * var(--pad)); margin: auto var(--pad) 0; padding-top: 60px;
@@ -923,3 +913,12 @@ body.is-loaded .nav__brand, body.is-loaded .nav__links, body.is-loaded .nav__ico
 @media (max-width: 600px) { .leistungen { padding-top: calc(var(--navh, 70px) + 26px); } }
 @media (max-width: 900px) { .card__media { aspect-ratio: var(--car, 4 / 5); } }
 .card__title.is-long { -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere; }
+/* v123 – Name links in der Nav: gleicher Hover wie die Links (führt nach oben) */
+.nav__brand { transition: color .3s, opacity 1.2s var(--ease-out) .15s, transform 1.5s var(--ease-out) .1s; }
+@media (hover: hover) { .nav__brand:hover { color: #fff; } }
+/* v123 – Nav-Symbole (schmales Fenster): Hover wie die Text-Links, nur heller */
+@media (hover: hover) {
+  .nav__icons svg { transition: stroke .3s; }
+  .nav__icons a:hover svg { stroke: #fff; }
+  .nav__icons a.is-active:hover .ic-in { fill: #fff; }
+}
