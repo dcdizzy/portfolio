@@ -10,7 +10,7 @@
   <script>setTimeout(function () { document.documentElement.classList.add("is-ready"); }, 5000);</script>
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=123" />
+  <link rel="stylesheet" href="css/style.css?v=124" />
 </head>
 <body>
 
@@ -196,11 +196,12 @@
   <!-- Projektdaten kommen aus content/projects.json – diese Datei bearbeitet das CMS (app.pagescms.org) -->
   <script>
     (async () => {
-      try {
-        const r = await fetch("content/projects.json", { cache: "no-store" });
-        if (r.ok) { const d = await r.json(); window.PP_DATA = { projects: Array.isArray(d) ? d : (d.projects || []) }; }
-      } catch (e) {}
-      const s = document.createElement("script"); s.src = "js/main.js?v=123"; document.body.appendChild(s);
+      // Projektdaten und die Liste der verkleinerten Bilder (assets/img/_web, automatisch erzeugt) parallel laden
+      const get = (u) => fetch(u, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      const [d, w] = await Promise.all([get("content/projects.json"), get("assets/img/_web/manifest.json")]);
+      if (d) window.PP_DATA = { projects: Array.isArray(d) ? d : (d.projects || []) };
+      if (w) window.PP_WEB = w;
+      const s = document.createElement("script"); s.src = "js/main.js?v=124"; document.body.appendChild(s);
     })();
   </script>
 </body>

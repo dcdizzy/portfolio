@@ -38,6 +38,13 @@ const PROJECTS = ((window.PP_DATA && window.PP_DATA.projects) || []).map((p) => 
   slug: p.slug, title: p.title, year: p.year, tags: p.tags || [], img: p.cover, pos: p.coverPosition || "50% 50%", desc: p.short
 }));
 const IMG = (f) => f;
+// Verkleinerte Web-Fassungen (erzeugt automatisch per GitHub-Action, Liste in assets/img/_web/manifest.json).
+// Gibt es für ein Bild keine Fassung, wird einfach das Original geladen – es kann also nie ein Bild fehlen.
+const WEB = new Set((window.PP_WEB && window.PP_WEB.files) || []);
+const web = (src, size) => {
+  const m = String(src || "").match(/^assets\/img\/([^/?#]+\.(?:jpe?g|png|webp))$/i);
+  return m && WEB.has(m[1]) ? `assets/img/_web/${m[1]}-${size}.webp` : src;
+};
 const DATA = (window.PP_DATA && window.PP_DATA.projects) || [];
 const POV = { open: false, idx: -1, gl: null, pal: null, alpha: 0, t: 5 };
 
@@ -1000,7 +1007,7 @@ const secWork = $("#arbeiten"), track = $("#track"), trackWrap = $("#trackWrap")
 track.innerHTML = PROJECTS.map((p, i) => `
   <article class="card" data-tags="${p.tags.join(",")}">
     <div class="card__media">
-      <img class="card__img" src="${IMG(p.img)}" alt="${p.title}" decoding="async" draggable="false" style="object-position:${p.pos}" />
+      <img class="card__img" src="${web(p.img, 1200)}" alt="${p.title}" decoding="async" draggable="false" style="object-position:${p.pos}" />
       <div class="card__shade"></div>
     </div>
     <div class="card__info">
@@ -1013,6 +1020,18 @@ track.innerHTML = PROJECTS.map((p, i) => `
 const cards = $$(".card", track);
 if (!cards.length) { track.insertAdjacentHTML("afterend", '<p class="work-empty">Projekte folgen.</p>'); secWork.classList.add("is-empty"); }
 cards.forEach((c, i) => c.addEventListener("click", () => openProject(i)));
+// Vorarbeit, damit die Projektseite sofort fertig aussieht:
+// – Hintergrundfarben aus dem Titelbild schon berechnen, sobald das Kartenbild geladen ist (gleiche Datei, kein Extra-Download)
+// – beim Drüberfahren / Antippen die ersten Bilder der Projektseite vorladen
+const idle = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 300));
+cards.forEach((c, i) => {
+  const im = c.querySelector(".card__img"), P = DATA[i];
+  const warm = () => idle(() => { if (P && P.cover && !(P.palette && P.palette.length >= 4)) coverPalette(web(P.cover, 1200)); });
+  if (im.complete) warm(); else im.addEventListener("load", warm, { once: true });
+  const pre = () => { if (!P || P._pre) return; P._pre = true; (P.media || []).filter((m) => m.src && m.type !== "video" && !ytId(m.url) && !ytId(m.src)).slice(0, 2).forEach((m) => { const x = new Image(); x.decoding = "async"; x.src = web(m.src, 2000); }); };
+  c.addEventListener("pointerenter", pre, { once: true });
+  c.addEventListener("pointerdown", pre, { once: true });
+});
 const work = { wrote: -1, skew: 0, lastSL: 0, gap: 20, hInput: 0, snapTo: null };
 
 function sizeCards() {
@@ -1441,7 +1460,7 @@ function mediaItem(m, i, P) {
   const st = `style="--i:${i + 2}"`;
   if (!m.src) return `<figure class="${cls}" ${st}>${cap || "<figcaption>Platzhalter</figcaption>"}</figure>`;
   if (m.type === "video") return `<figure class="${cls}" ${st}><video src="${esc(m.src)}" playsinline muted loop autoplay controls preload="metadata"></video>${cap}</figure>`;
-  return `<figure class="${cls}" ${st}><img src="${esc(m.src)}" alt="${esc(m.caption || P.title)}" loading="${i ? "lazy" : "eager"}" />${cap}</figure>`;
+  return `<figure class="${cls}" ${st}><img src="${esc(web(m.src, 2000))}" alt="${esc(m.caption || P.title)}" loading="${i ? "lazy" : "eager"}" />${cap}</figure>`;
 }
 // „Rechtliches" nutzt dasselbe Overlay wie die Projekte – nur mit schwarz-weißem Verlauf
 const LEGAL = { slug: "rechtliches", title: "Rechtliches", palette: ["#0e0e0e", "#343434", "#9c9c9c", "#686868"] };
@@ -1473,7 +1492,7 @@ const LEGAL_HTML = `
 function fillProject(i) {
   if (i === -1) {
     povProject.innerHTML = LEGAL_HTML;
-    POV.pal = LEGAL.palette.map(hexToRgb);
+    POV.pal = LEGAL.palette.map(hexToRgb); POV.snap = true;
     document.title = "Rechtliches — Pascal Pampel";
     $("#povHeadTitle").innerHTML = '<span class="mq">Rechtliches</span>';
     povHead.style.width = "";
@@ -1491,7 +1510,7 @@ function fillProject(i) {
       <aside class="split__info">
         <div class="project__top">
           <div class="project__bar" style="--i:0"><button type="button" class="back" data-back aria-label="Alle Arbeiten"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5 5 8l5.5 5.5" /></svg></button><span class="project__year">${esc(P.year)}</span></div>
-          ${P.cover ? `<figure class="project__hero" style="--i:0"><img src="${esc(P.cover)}" alt="${esc(P.title)}" style="object-position:${esc(P.coverPosition || "50% 50%")}" /></figure>` : ""}
+          ${P.cover ? `<figure class="project__hero" style="--i:0"><img src="${esc(web(P.cover, 2000))}" alt="${esc(P.title)}" style="object-position:${esc(P.coverPosition || "50% 50%")}" /></figure>` : ""}
           <div class="project__intro">
             <h1 class="project__title" style="--i:0">${umlTitle(P.title)}</h1>
             <div class="project__meta" style="--i:1">${(P.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
@@ -1500,13 +1519,14 @@ function fillProject(i) {
         </div>
         <div class="project__text" style="--i:3">${md(P.text)}</div>
       </aside>
-      <div class="split__media${P.media && P.media.length ? "" : " is-cover-only"}${+P.columns > 1 ? " cols-" + Math.min(3, +P.columns) : ""}">${P.cover && P.media && P.media.length ? `<figure class="media__item is-cover" style="--i:1"><img src="${esc(P.cover)}" alt="${esc(P.title)}" style="object-position:${esc(P.coverPosition || "50% 50%")}" /></figure>` : ""}${media.map((m, k) => mediaItem(m, k, P)).join("")}</div>
+      <div class="split__media${P.media && P.media.length ? "" : " is-cover-only"}${+P.columns > 1 ? " cols-" + Math.min(3, +P.columns) : ""}">${P.cover && P.media && P.media.length ? `<figure class="media__item is-cover" style="--i:1"><img src="${esc(web(P.cover, 2000))}" alt="${esc(P.title)}" style="object-position:${esc(P.coverPosition || "50% 50%")}" /></figure>` : ""}${media.map((m, k) => mediaItem(m, k, P)).join("")}</div>
     </div>`;
   // Farben des Rahmens aus der Bildwelt (CMS-Palette, sonst Standard)
-  if (P.palette && P.palette.length >= 4) POV.pal = P.palette.slice(0, 4).map(hexToRgb);
+  // Hintergrund sofort in den Projektfarben (kein langsames Einfärben); meist ist die Palette schon vorberechnet
+  if (P.palette && P.palette.length >= 4) { POV.pal = P.palette.slice(0, 4).map(hexToRgb); POV.snap = true; }
   else {
     POV.pal = POV.pal || PAL_HERO.map((x) => x.slice());
-    if (P.cover) coverPalette(P.cover).then((pal) => { if (pal && DATA[POV.idx] === P) POV.pal = pal; });
+    if (P.cover) coverPalette(web(P.cover, 1200)).then((pal) => { if (pal && DATA[POV.idx] === P) { POV.pal = pal; POV.snap = true; } });
   }
   requestAnimationFrame(() => { fitTitle(povProject.querySelector(".project__title")); povHeadSize(); });
   if (document.fonts) document.fonts.ready.then(() => POV.open && povHeadSize());
@@ -1716,7 +1736,8 @@ function updatePov(dt) {
   POV.alpha = damp(POV.alpha, POV.open ? 1 : 0, 6, dt);
   if (!POV.gl || POV.alpha < .002) return;
   // Farben weich überblenden
-  if (POV.pal) for (let a = 0; a < 4; a++) for (let b = 0; b < 3; b++) POV.gl.pal[a][b] = damp(POV.gl.pal[a][b], POV.pal[a][b], 2.6, dt);
+  if (POV.pal && POV.snap) { for (let a = 0; a < 4; a++) for (let b = 0; b < 3; b++) POV.gl.pal[a][b] = POV.pal[a][b]; POV.snap = false; }
+  else if (POV.pal) for (let a = 0; a < 4; a++) for (let b = 0; b < 3; b++) POV.gl.pal[a][b] = damp(POV.gl.pal[a][b], POV.pal[a][b], 2.6, dt);
   const pd = paced("pov", dt, false); if (!pd) return;
   POV.t += pd;
   if (!window.__nogl) POV.gl.render(POV.t, pd);

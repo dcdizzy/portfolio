@@ -1,0 +1,35 @@
+# Verkleinert hochgeladene Bilder automatisch fürs Web (assets/img → assets/img/_web)
+name: Bilder fürs Web verkleinern
+on:
+  push:
+    branches: [main]
+    paths: ["assets/img/**", "!assets/img/_web/**", ".github/scripts/web-images.py"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: web-images
+  cancel-in-progress: false
+jobs:
+  verkleinern:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python .github/scripts/web-images.py
+      - name: Ergebnis speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add assets/img/_web
+          if git diff --cached --quiet; then echo "Nichts Neues."; exit 0; fi
+          git commit -q -m "Bilder fürs Web verkleinert (automatisch)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+      - name: Seite neu veröffentlichen
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+        env:
+          GH_TOKEN: ${{ github.token }}
