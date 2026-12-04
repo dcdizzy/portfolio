@@ -706,9 +706,10 @@ function fitUeber() {
   const el = $(".ueber__body .ueber__cols"); if (!el) return;
   el.style.fontSize = "";
   if (isMob()) return;
-  const need = () => { const k = el.children, a = k[0].getBoundingClientRect(), b = k[k.length - 1].getBoundingClientRect(); return b.bottom - a.top; };
+  // 19 px; nur wenn der Abschnitt (Überschrift + Bild/Text) nicht in die Fensterhöhe passt, wird die Schrift kleiner
+  const sec = $("#ueber");
   let fs = 19;
-  while (fs > 12 && need() > el.clientHeight + 1) { fs -= .5; el.style.fontSize = fs + "px"; }
+  while (fs > 13 && sec.scrollHeight > sec.clientHeight + 1) { fs -= .5; el.style.fontSize = fs + "px"; }
 }
 function sizeLeistBody() {
   const clone = leistBody.cloneNode(true);

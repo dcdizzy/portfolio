@@ -10,7 +10,7 @@
   <script>setTimeout(function () { document.documentElement.classList.add("is-ready"); }, 5000);</script>
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=127" />
+  <link rel="stylesheet" href="css/style.css?v=128" />
 </head>
 <body>
 
@@ -201,7 +201,7 @@
       const [d, w] = await Promise.all([get("content/projects.json"), get("assets/img/_web/manifest.json")]);
       if (d) window.PP_DATA = { projects: Array.isArray(d) ? d : (d.projects || []) };
       if (w) window.PP_WEB = w;
-      const s = document.createElement("script"); s.src = "js/main.js?v=127"; document.body.appendChild(s);
+      const s = document.createElement("script"); s.src = "js/main.js?v=128"; document.body.appendChild(s);
     })();
   </script>
 </body>

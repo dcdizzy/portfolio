@@ -927,8 +927,8 @@ body.is-loaded .nav__brand, body.is-loaded .nav__links, body.is-loaded .nav__ico
 @media (width > 900px) {
   .ueber { justify-content: safe center; padding-top: calc(var(--navh, 103px) + 24px); padding-bottom: calc(var(--navh, 103px) - 24px); }
   .ueber h2 { text-align: center; }
-  .ueber__body { flex: 0 0 auto; grid-template-columns: minmax(0, 53fr) minmax(0, 47fr); grid-template-rows: auto; gap: clamp(28px, 3vw, 44px);
+  .ueber__body { flex: 0 0 auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);   /* Lücke genau in der Mitte */ grid-template-rows: auto; gap: clamp(28px, 3vw, 44px);
     align-items: stretch; margin-top: clamp(28px, 3vh, 40px); }
   .ueber__body .ueber__banner { order: -1; height: auto; min-height: 0; }   /* Bild links, so hoch wie der Text */
-  .ueber__body .ueber__cols { justify-content: flex-start; overflow: visible; font-size: clamp(15px, 1.2vw, 18px); }
+  .ueber__body .ueber__cols { justify-content: flex-start; overflow: visible; font-size: 19px; }
 }
