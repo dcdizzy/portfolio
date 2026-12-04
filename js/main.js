@@ -1739,13 +1739,16 @@ function updatePov(dt) {
   if (POV.pal && POV.snap) { for (let a = 0; a < 4; a++) for (let b = 0; b < 3; b++) POV.gl.pal[a][b] = POV.pal[a][b]; POV.snap = false; }
   else if (POV.pal) for (let a = 0; a < 4; a++) for (let b = 0; b < 3; b++) POV.gl.pal[a][b] = damp(POV.gl.pal[a][b], POV.pal[a][b], 2.6, dt);
   const pd = paced("pov", dt, false); if (!pd) return;
-  POV.t += pd;
+  POV.t += pd * ANIWELLE_TEMPO;
   if (!window.__nogl) POV.gl.render(POV.t, pd);
 }
 
 /* =========================================================
    13. MAIN LOOP
    ========================================================= */
+// „Aniwelle“ = die fließenden Hintergrund-Animationen (Hero, Footer, Projektseite, Rechtliches).
+// Tempo der Wellenbewegung (1 = ursprünglich); die Reaktion auf die Maus bleibt unverändert schnell
+const ANIWELLE_TEMPO = .5;
 let simTime = 3.0, footTime = 9.0, lastT = performance.now(), scrollT = 0, lastSCY = -1;
 const footHue = { v: 0 };
 
@@ -1799,11 +1802,11 @@ function tick(now) {
   if (scrollY < HERO_H + 10) {
     updateOrbit(dt);
     const hd = paced("hero", dt, true);   // Hero immer mit voller Bildrate – fließt gleichmäßig
-    if (hd) { simTime += hd; if (!window.__nogl && POV.alpha < .98) heroGL.render(simTime, hd); }
+    if (hd) { simTime += hd * ANIWELLE_TEMPO; if (!window.__nogl && POV.alpha < .98) heroGL.render(simTime, hd); }
   }
   if (fr.top < VH && fr.bottom > 0) {
     const fd = paced("foot", dt, false);
-    footTime += fd;
+    footTime += fd * ANIWELLE_TEMPO;
     const over = pointer.inside && pointer.x >= fr.left && pointer.x <= fr.right && pointer.y >= fr.top && pointer.y <= fr.bottom;
     if (over) footHue.v += dt * .22;                                     // nur beim Hovern: alle Farbtöne drehen mit, bleibt danach stehen                                     // ganz langsam durch den Farbkreis
     footGL.hue = footHue.v;

@@ -140,7 +140,7 @@ body:not(.is-loaded) .nav__line { transform: scaleX(0); }
 .hero__logo {
   position: absolute; left: 50%; top: 50%;
   width: 58px; height: 52px; margin: -26px 0 0 -29px;
-  color: #e8e8e8; overflow: visible;
+  color: var(--ink); overflow: visible;   /* off-white wie alles andere */
   will-change: transform, filter;
 }
 .hero__scroll {
@@ -921,4 +921,14 @@ body.is-loaded .nav__brand, body.is-loaded .nav__links, body.is-loaded .nav__ico
   .nav__icons svg { transition: stroke .3s; }
   .nav__icons a:hover svg { stroke: #fff; }
   .nav__icons a.is-active:hover .ic-in { fill: #fff; }
+}
+
+/* v127 – Über mich (Desktop): Überschrift mittig, darunter Bild links und Text rechts; die Gruppe steht mittig im Bild */
+@media (width > 900px) {
+  .ueber { justify-content: safe center; padding-top: calc(var(--navh, 103px) + 24px); padding-bottom: calc(var(--navh, 103px) - 24px); }
+  .ueber h2 { text-align: center; }
+  .ueber__body { flex: 0 0 auto; grid-template-columns: minmax(0, 53fr) minmax(0, 47fr); grid-template-rows: auto; gap: clamp(28px, 3vw, 44px);
+    align-items: stretch; margin-top: clamp(28px, 3vh, 40px); }
+  .ueber__body .ueber__banner { order: -1; height: auto; min-height: 0; }   /* Bild links, so hoch wie der Text */
+  .ueber__body .ueber__cols { justify-content: flex-start; overflow: visible; font-size: clamp(15px, 1.2vw, 18px); }
 }

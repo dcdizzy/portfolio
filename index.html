@@ -10,7 +10,7 @@
   <script>setTimeout(function () { document.documentElement.classList.add("is-ready"); }, 5000);</script>
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=124" />
+  <link rel="stylesheet" href="css/style.css?v=127" />
 </head>
 <body>
 
@@ -23,13 +23,13 @@
       <nav class="nav__links" aria-label="Hauptnavigation">
         <a href="#leistungen" data-sec="leistungen">Leistungen</a>
         <a href="#arbeiten" data-sec="arbeiten">Arbeiten</a>
-        <a href="#ueber" data-sec="ueber">Über mich</a>
+        <a href="#ueber" data-sec="ueber">Zur Person</a>
         <a href="#kontakt" data-sec="kontakt">Kontakt</a>
       </nav>
       <nav class="nav__icons" aria-label="Navigation">
         <a href="#leistungen" data-sec="leistungen" aria-label="Leistungen"><svg viewBox="0 0 20 20"><clipPath id="ni-l"><path d="M4.5 3.5h3.6v8.4h8.4v3.6h-12z"/></clipPath><path d="M4.5 3.5h3.6v8.4h8.4v3.6h-12z" class="ic-in" clip-path="url(#ni-l)"/><path d="M4.5 3.5v12h12"/></svg></a>
         <a href="#arbeiten" data-sec="arbeiten" aria-label="Arbeiten"><svg viewBox="0 0 20 20"><clipPath id="ni-t"><path d="M10 3.2 17 16H3z"/></clipPath><path d="M10 3.2 17 16H3z" class="ic-in" clip-path="url(#ni-t)"/><path d="M10 3.2 17 16H3z" class="ic"/></svg></a>
-        <a href="#ueber" data-sec="ueber" aria-label="Über mich"><svg viewBox="0 0 20 20"><clipPath id="ni-c"><circle cx="10" cy="10" r="6.6"/></clipPath><circle cx="10" cy="10" r="6.6" class="ic-in" clip-path="url(#ni-c)"/><circle cx="10" cy="10" r="6.6" class="ic"/></svg></a>
+        <a href="#ueber" data-sec="ueber" aria-label="Zur Person"><svg viewBox="0 0 20 20"><clipPath id="ni-c"><circle cx="10" cy="10" r="6.6"/></clipPath><circle cx="10" cy="10" r="6.6" class="ic-in" clip-path="url(#ni-c)"/><circle cx="10" cy="10" r="6.6" class="ic"/></svg></a>
         <a href="#kontakt" data-sec="kontakt" aria-label="Kontakt"><svg viewBox="0 0 20 20"><clipPath id="ni-r"><rect x="4" y="4" width="12" height="12"/></clipPath><rect x="4" y="4" width="12" height="12" class="ic-in" clip-path="url(#ni-r)"/><rect x="4" y="4" width="12" height="12" class="ic"/></svg></a>
       </nav>
     </div>
@@ -87,9 +87,9 @@
     </div>
   </section>
 
-  <!-- ============ SCREEN 4: ÜBER MICH ============ -->
+  <!-- ============ SCREEN 4: ZUR PERSON ============ -->
   <section class="section ueber" id="ueber">
-    <h2 class="display reveal-title">Über mich</h2>
+    <h2 class="display reveal-title">Zur Person</h2>
 
     <div class="ueber__body">
     <div class="ueber__cols">
@@ -201,7 +201,7 @@
       const [d, w] = await Promise.all([get("content/projects.json"), get("assets/img/_web/manifest.json")]);
       if (d) window.PP_DATA = { projects: Array.isArray(d) ? d : (d.projects || []) };
       if (w) window.PP_WEB = w;
-      const s = document.createElement("script"); s.src = "js/main.js?v=124"; document.body.appendChild(s);
+      const s = document.createElement("script"); s.src = "js/main.js?v=127"; document.body.appendChild(s);
     })();
   </script>
 </body>
