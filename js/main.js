@@ -1451,7 +1451,21 @@ function md(text) {               // kleiner Markdown-Leser: Absätze, **fett**,
   }).join("");
 }
 const ytId = (u) => { const r = String(u || "").match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/); return r ? r[1] : ""; };
-function mediaItem(m, i, P) {
+// Bilder mit derselben „Reihe“ (CMS-Feld row) stehen nebeneinander und sind gleich hoch:
+// jede Kachel wächst im Verhältnis Breite/Höhe ihres Bildes (wird beim Laden gesetzt)
+function mediaHTML(media, P) {
+  let out = "", k = 0;
+  while (k < media.length) {
+    const r = media[k].row;
+    if (r !== undefined && r !== null && String(r).trim() !== "") {
+      let j = k; while (j < media.length && String(media[j].row) === String(r)) j++;
+      if (j - k > 1) { out += `<div class="media__row" style="--i:${k + 2}">${media.slice(k, j).map((m, x) => mediaItem(m, k + x, P, true)).join("")}</div>`; k = j; continue; }
+    }
+    out += mediaItem(media[k], k, P); k++;
+  }
+  return out;
+}
+function mediaItem(m, i, P, inRow) {
   const yt = ytId(m.url) || ytId(m.src);   // YouTube-Video: Link einbetten (datensparsam über youtube-nocookie)
   const ar = String(m.ratio || "").replace(/\s/g, "").match(/^(\d+(?:[.,]\d+)?)[:\/x](\d+(?:[.,]\d+)?)$/);   // Seitenverhältnis aus dem CMS, z. B. 4:3
   const arCss = ar ? `;aspect-ratio:${ar[1].replace(",", ".")} / ${ar[2].replace(",", ".")}` : "";
@@ -1461,7 +1475,7 @@ function mediaItem(m, i, P) {
   const st = `style="--i:${i + 2}"`;
   if (!m.src) return `<figure class="${cls}" ${st}>${cap || "<figcaption>Platzhalter</figcaption>"}</figure>`;
   if (m.type === "video") return `<figure class="${cls}" ${st}><video src="${esc(m.src)}" playsinline muted loop autoplay controls preload="metadata"></video>${cap}</figure>`;
-  return `<figure class="${cls}" ${st}><img src="${esc(web(m.src, 2000))}" alt="${esc(m.caption || P.title)}" loading="${i ? "lazy" : "eager"}" />${cap}</figure>`;
+  return `<figure class="${cls}" ${st}><img src="${esc(web(m.src, 2000))}" alt="${esc(m.caption || P.title)}" loading="${i ? "lazy" : "eager"}"${inRow ? ' onload="this.parentNode.style.flexGrow=this.naturalWidth/this.naturalHeight"' : ""} />${cap}</figure>`;
 }
 // „Rechtliches" nutzt dasselbe Overlay wie die Projekte – nur mit schwarz-weißem Verlauf
 const LEGAL = { slug: "rechtliches", title: "Rechtliches", palette: ["#0e0e0e", "#343434", "#9c9c9c", "#686868"] };
@@ -1520,7 +1534,7 @@ function fillProject(i) {
         </div>
         <div class="project__text" style="--i:3">${md(P.text)}</div>
       </aside>
-      <div class="split__media${P.media && P.media.length ? "" : " is-cover-only"}${+P.columns > 1 ? " cols-" + Math.min(3, +P.columns) : ""}">${P.cover && P.media && P.media.length ? `<figure class="media__item is-cover" style="--i:1"><img src="${esc(web(P.cover, 2000))}" alt="${esc(P.title)}" style="object-position:${esc(P.coverPosition || "50% 50%")}" /></figure>` : ""}${media.map((m, k) => mediaItem(m, k, P)).join("")}</div>
+      <div class="split__media${P.media && P.media.length ? "" : " is-cover-only"}${+P.columns > 1 ? " cols-" + Math.min(3, +P.columns) : ""}">${P.cover && P.media && P.media.length ? `<figure class="media__item is-cover" style="--i:1"><img src="${esc(web(P.cover, 2000))}" alt="${esc(P.title)}" style="object-position:${esc(P.coverPosition || "50% 50%")}" /></figure>` : ""}${mediaHTML(media, P)}</div>
     </div>`;
   // Farben des Rahmens aus der Bildwelt (CMS-Palette, sonst Standard)
   // Hintergrund sofort in den Projektfarben (kein langsames Einfärben); meist ist die Palette schon vorberechnet

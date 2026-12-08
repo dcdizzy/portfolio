@@ -932,3 +932,10 @@ body.is-loaded .nav__brand, body.is-loaded .nav__links, body.is-loaded .nav__ico
   .ueber__body .ueber__banner { order: -1; height: auto; min-height: 0; }   /* Bild links, so hoch wie der Text */
   .ueber__body .ueber__cols { justify-content: flex-start; overflow: visible; font-size: 19px; }
 }
+
+/* Reihen: Projektbilder mit derselben „Reihe“ nebeneinander, alle gleich hoch (Breite wächst mit dem Seitenverhältnis) */
+.split__media .media__row { display: flex; gap: 16px; align-items: flex-start; }
+.split__media .media__row > .media__item { flex: 1 1 0; min-width: 0; }
+.split__media .media__row > .media__item img { width: 100%; height: auto; display: block; }
+.split__media.cols-2 > .media__row, .split__media.cols-3 > .media__row { grid-column: 1 / -1; }
+@media (max-width: 600px) { .split__media .media__row { gap: 8px; } }

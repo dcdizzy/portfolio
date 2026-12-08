@@ -287,8 +287,30 @@
     "tags": [
       "Grafik"
     ],
-    "cover": "assets/img/shadows-in-the-attic-titelbild.jpg",
+    "cover": "assets/img/shadows-in-the-attic-titelbild-2.jpg",
     "short": "Drei Plattencover für eine fiktive Band, die zusammen eine Serie ergeben.",
-    "text": "Shadows in the Attic gibt es nicht. Die Cover schon. Für die fiktive Band habe ich drei Plattencover gestaltet, die aufeinander aufbauen und zusammen eine Serie ergeben."
+    "text": "Shadows in the Attic gibt es nicht. Die Cover schon. Für die fiktive Band habe ich drei Plattencover gestaltet, die aufeinander aufbauen und zusammen eine Serie ergeben.",
+    "media": [
+      {
+        "src": "assets/img/shadows-in-the-attic-1-pleasure-palace.jpg",
+        "row": 1
+      },
+      {
+        "src": "assets/img/shadows-in-the-attic-2-pollute-your-soul.jpg",
+        "row": 1
+      },
+      {
+        "src": "assets/img/shadows-in-the-attic-3-dealers-choice.jpg",
+        "row": 1
+      },
+      {
+        "src": "assets/img/shadows-in-the-attic-4-mockup.jpg",
+        "row": 2
+      },
+      {
+        "src": "assets/img/shadows-in-the-attic-5-mockup.jpg",
+        "row": 2
+      }
+    ]
   }
 ]

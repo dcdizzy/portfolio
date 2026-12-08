@@ -81,6 +81,9 @@ content:
           - name: caption
             label: Bildunterschrift (optional)
             type: string
+          - name: row
+            label: Reihe (optional – Bilder mit derselben Zahl stehen nebeneinander, gleich hoch)
+            type: number
       - name: columns
         label: Bilder nebeneinander auf der Projektseite (1, 2 oder 3 – leer = untereinander)
         type: number
