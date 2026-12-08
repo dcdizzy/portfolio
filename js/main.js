@@ -628,8 +628,26 @@ const barRelease = () => { if (barDrag) { barDrag = false; clearTimeout(SNAP.tim
 addEventListener("pointerup", barRelease, { passive: true });
 addEventListener("mousemove", (e) => { if (barDrag && !e.buttons) barRelease(); }, { passive: true });   // falls das Loslassen nicht gemeldet wird
 let lastWheel = 0, lastWheelAbs = 0;
+// Mausrad mit Rasten (Windows, Linux, normale Mäuse): jede Raste = ein Abschnitt weiter, direkt geglitten.
+// Vorher scrollte der Browser jede Raste selbst ein Stück (Firefox unter Windows mit eigener Glättung) und das
+// Einrasten zog danach zurück bzw. kämpfte gegen diese Glättung → wirkte kaputt. Trackpads (Mac) bleiben nativ.
+let wheelLock = 0;
+const freeAhead = (y, dir) => SNAP.free.some(([a, b]) => dir > 0 ? y >= a - 2 && y < b - 2 : y > a + 2 && y <= b + 2);
 addEventListener("wheel", (e) => {
+  const mode = e.deltaMode;   // ZUERST lesen: Firefox meldet Mausräder sonst in Pixeln statt in Zeilen
   const a = Math.abs(e.deltaY), now = performance.now();
+  const notch = mode !== 0 || (Math.abs(e.wheelDeltaY || 0) >= 120 && e.wheelDeltaY % 120 === 0);
+  if (notch && !COARSE && !e.ctrlKey && a > Math.abs(e.deltaX) && !scrollLocked() && SNAP.pts.length) {
+    const dir = Math.sign(e.deltaY), from = SNAP.on && SNAP.dir === dir ? SNAP.to : scrollY;
+    if (!freeAhead(from, dir)) {
+      e.preventDefault();
+      lastWheel = now; lastWheelAbs = a;
+      if (SNAP.on && SNAP.dir === dir && now < wheelLock) return;   // schnelles Drehen: nicht mehrere Abschnitte auf einmal
+      const t = nextPt(from, dir);
+      if (t !== undefined) { const mid = SNAP.on; SNAP.dir = dir; glideTo(t, { m0min: mid ? .6 : 0 }); wheelLock = now + 260; }
+      return;
+    }
+  }
   if (SNAP.on) {
     // auslaufender Trackpad-Schwung (kleiner werdende Werte) wird geschluckt, neuer Schub bricht das Gleiten ab
     if (a <= lastWheelAbs * 1.15 + 2 && now - lastWheel < 120) { if (!e.defaultPrevented) e.preventDefault(); }
@@ -1039,6 +1057,7 @@ function sizeCards() {
   // unten so viel Luft wie oben zwischen Fensterrand und Navtext
   const EDGE = Math.round($(".nav__brand").getBoundingClientRect().top) || 40;
   document.documentElement.style.setProperty("--edge", EDGE + "px");
+  secWork.style.setProperty("--wpush", "0px");   // Grundlage messen (ohne Zentrier-Abstand)
   const above = trackWrap.getBoundingClientRect().top - secWork.getBoundingClientRect().top;   // Abschnitt beginnt oben am Bildschirm
   if (isMob()) {                                     // Handy: Karten füllen den Screen, Text darunter
     track.style.setProperty("--ch", "auto");
@@ -1065,6 +1084,9 @@ function sizeCards() {
   } else {
     const ch = clamp(VH - above - EDGE, 240, 615);
     track.style.setProperty("--ch", ch + "px");
+    // großer Bildschirm: Karten haben ihre Maximalhöhe erreicht → Überschrift, Filter und Karten senkrecht mittig rücken
+    const spare = VH - above - EDGE - ch;
+    if (spare > 0) secWork.style.setProperty("--wpush", Math.round(spare / 2) + "px");
     track.style.setProperty("--cw", Math.round(ch * 400 / 615) + "px");
   }
   requestAnimationFrame(fitCardTitles);
@@ -1138,6 +1160,7 @@ addEventListener("pointerup", () => {
 });
 trackWrap.addEventListener("click", (e) => { if (drag.moved) { e.preventDefault(); e.stopPropagation(); drag.moved = false; } }, true);
 trackWrap.addEventListener("wheel", (e) => {
+  void e.deltaMode;   // zuerst lesen (Firefox: sonst Pixel statt Zeilen für das ganze Ereignis)
   const now = performance.now();
   const horiz = Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey;
   if (!horiz) return;                                  // vertikal → Seite scrollt normal

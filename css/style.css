@@ -297,7 +297,7 @@ body:not(.is-loaded) .nav__links, body:not(.is-loaded) .nav__icons { opacity: 0;
 .card__info > * { opacity: 0; transform: translateY(24px); transition: opacity .6s var(--ease-out), transform .8s var(--ease-out); }
 .card__year { font-size: 12px; letter-spacing: 2.4px; display: block; margin-bottom: 12px; }
 /* Hover-Overlay wie die Projektseite: Jahr oben rechts, dann Titel, Tags, Kurzbeschreibung */
-@media (width > 900px) {
+@media (min-width: 900.02px) {
   .card__info { top: 0; display: flex; flex-direction: column; justify-content: flex-end; }
   .card__year { position: absolute; top: 24px; right: 26px; margin: 0; }
 }
@@ -683,7 +683,7 @@ html, body { overflow-x: clip; }
 .reveal-title .ch { transform: translateY(60%) rotate(2deg); transition: transform .38s var(--ease-out), opacity .3s var(--ease-out); transition-delay: calc(var(--i) * 14ms); }
 .reveal { transform: translateY(10px); transition: opacity .35s var(--ease-out), transform .4s var(--ease-out); }
 .leistungen__desc .w, .leistungen__list li { transition: opacity .25s var(--ease-out), transform .3s var(--ease-out); transition-delay: calc(var(--i) * 4ms); }
-@media (width > 900px) {   /* Hover-Einblendung nur am Desktop – in der Handy-Ansicht steht der Text fest */
+@media (min-width: 900.02px) {   /* Hover-Einblendung nur am Desktop – in der Handy-Ansicht steht der Text fest */
   .card__info > * { transform: translateY(10px); transition-duration: .3s !important; }
   .card:hover .card__info > :nth-child(2) { transition-delay: 25ms; }
   .card:hover .card__info > :nth-child(3) { transition-delay: 50ms; }
@@ -711,7 +711,7 @@ html, body { overflow-x: clip; }
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; padding-top: .12em; }
 
 /* Desktop: Kontakt-Spalte über die ganze Breite, Einzug per JS bis unter „Leistungen“ */
-@media (width > 900px) { .footer__links { grid-column: 1 / -1; } }
+@media (min-width: 900.02px) { .footer__links { grid-column: 1 / -1; } }
 
 /* kein zweiter Zurück-Pfeil am Ende – dafür etwas Luft unter dem Inhalt */
 .pov .project { padding-bottom: calc(var(--u) * 1.2); }
@@ -744,7 +744,7 @@ html.no-scroll { overflow: hidden; }
 }
 
 /* Desktop: das erste Bild füllt den Rahmen in der Höhe (mit Innenabstand), der Inhalt passt sich per Zuschnitt an */
-@media (width > 900px) {
+@media (min-width: 900.02px) {
   .pov .split__media > .media__item:first-child { height: var(--firstH, 70vh); }
   .pov .split__media > .media__item:first-child img, .pov .split__media > .media__item:first-child video { width: 100%; height: 100%; object-fit: cover; }
 }
@@ -756,7 +756,7 @@ html.no-scroll { overflow: hidden; }
 .pov.is-open .project__top > :not(.project__intro), .pov.is-open .project__intro > * { opacity: 1; transform: none; }
 /* Desktop: Anfangs sieht man nur Pfeil/Jahr oben und – unten bündig mit dem ersten Bild – Titel, Tags und Kurzbeschreibung.
    Der lange Text folgt erst beim Scrollen. */
-@media (width > 900px) {
+@media (min-width: 900.02px) {
   .pov .project__top { min-height: var(--firstH, 70vh); display: flex; flex-direction: column; }
   .pov .project__intro { margin-top: auto; }
   .pov .project__lead { margin-bottom: 0; }
@@ -769,7 +769,7 @@ html.no-scroll { overflow: hidden; }
 .ueber__body .ueber__cols { margin-top: 0; display: block; }
 .ueber__body .ueber__col + .ueber__col { margin-top: 1.35em; }
 /* Desktop: Abschnitt genau fensterhoch – Bild rechts füllt die Höhe, Text links eine Spalte, unten bündig */
-@media (width > 900px) {
+@media (min-width: 900.02px) {
   .ueber { height: 100vh; height: var(--vh, 100svh); min-height: 0; display: flex; flex-direction: column; padding-bottom: var(--edge, 59px); }
   .ueber__body { flex: 1 1 auto; min-height: 0; margin-top: clamp(24px, 3.5vh, 44px); grid-template-rows: minmax(0, 1fr); }
   .ueber__body .ueber__banner { height: 100%; min-height: 0; }
@@ -785,7 +785,7 @@ html.no-scroll { overflow: hidden; }
 
 /* Projektseite Desktop: Textspalte bleibt stehen, sobald ihr Ende erreicht ist (Lage setzt das Skript);
    Schriftgrößen links fest – sie wachsen nicht mit dem Fenster */
-@media (width > 900px) {
+@media (min-width: 900.02px) {
   .pov .split__info { position: sticky; }
   .pov .project .project__title { font-size: 64px; }
   .pov .project__lead { font-size: 23px; }
@@ -796,7 +796,7 @@ html.no-scroll { overflow: hidden; }
 @media (max-width: 900px) { .project__hero[style*="height"] { aspect-ratio: auto; } }
 
 /* Startseite: Schriftgrößen wie auf der Projektseite (Fließtext 19 px, Tags 14 px) – fest, wachsen nicht mit dem Fenster */
-@media (width > 900px) {
+@media (min-width: 900.02px) {
   .leistungen__body, .footer__top { font-size: 19px; }
   .card__desc { font-size: 19px; line-height: 1.4; }
   .card__tags span { font-size: 14px; }
@@ -812,7 +812,7 @@ html.no-scroll { overflow: hidden; }
   padding-top: var(--navh, 103px); padding-bottom: var(--navh, 103px); }   /* gleich viel oben und unten → mittig im ganzen Fenster */
 .leistungen .leistungen__body { margin-bottom: 0; }
 /* Projektseite Desktop: Titel kleiner */
-@media (width > 900px) { .pov .project .project__title { font-size: 48px; } }
+@media (min-width: 900.02px) { .pov .project .project__title { font-size: 48px; } }
 
 /* Leistungskreise: Füllung wächst federnd aus der Mitte und zieht sich schnell zurück (nur Kreise; Pillen wie gehabt) */
 .chip:not(.is-pill) { transition: color .3s var(--ease-out); }
@@ -876,7 +876,7 @@ body.is-loaded .nav__brand, body.is-loaded .nav__links, body.is-loaded .nav__ico
 .track-wrap { overscroll-behavior-x: contain; }
 
 /* v111 – runde Ecken bleiben auch während der Federanimation (Skalierung + Unschärfe): Schnitt per clip-path statt nur overflow */
-@media (width > 900px) { .card { clip-path: inset(0 round 12px); } }
+@media (min-width: 900.02px) { .card { clip-path: inset(0 round 12px); } }
 @media (max-width: 900px) { .card__media { clip-path: inset(0 round 10px); } }
 
 /* v112 – kleiner Titel in der Kopfzeile: etwas kleiner; zu lang → läuft langsam hin und her */
@@ -887,7 +887,7 @@ body.is-loaded .nav__brand, body.is-loaded .nav__links, body.is-loaded .nav__ico
 .pov__head .back svg { width: clamp(11px, 1vw, 14px); height: clamp(11px, 1vw, 14px); }
 
 /* v113 – Desktop: Kopfzeile endet an den Bildern, rechts kein Innenabstand (Titel blendet erst an der Bildkante aus) */
-@media (width > 900px) { .pov__head { padding-right: 14px; } }
+@media (min-width: 900.02px) { .pov__head { padding-right: 14px; } }
 
 /* YouTube-Einbettung (Seitenverhältnis pro Video über das CMS, Standard 16:9) */
 .media__item.is-embed, .split__media .media__item.is-embed { aspect-ratio: 16 / 9; }
@@ -924,8 +924,8 @@ body.is-loaded .nav__brand, body.is-loaded .nav__links, body.is-loaded .nav__ico
 }
 
 /* v127 – Über mich (Desktop): Überschrift mittig, darunter Bild links und Text rechts; die Gruppe steht mittig im Bild */
-@media (width > 900px) {
-  .ueber { justify-content: safe center; padding-top: calc(var(--navh, 103px) + 24px); padding-bottom: calc(var(--navh, 103px) - 24px); }
+@media (min-width: 900.02px) {
+  .ueber { justify-content: center; justify-content: safe center; padding-top: calc(var(--navh, 103px) + 24px); padding-bottom: calc(var(--navh, 103px) - 24px); }
   .ueber h2 { text-align: center; }
   .ueber__body { flex: 0 0 auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);   /* Lücke genau in der Mitte */ grid-template-rows: auto; gap: clamp(28px, 3vw, 44px);
     align-items: stretch; margin-top: clamp(28px, 3vh, 40px); }
@@ -939,3 +939,11 @@ body.is-loaded .nav__brand, body.is-loaded .nav__links, body.is-loaded .nav__ico
 .split__media .media__row > .media__item img { width: 100%; height: auto; display: block; }
 .split__media.cols-2 > .media__row, .split__media.cols-3 > .media__row { grid-column: 1 / -1; }
 @media (max-width: 600px) { .split__media .media__row { gap: 8px; } }
+
+/* v130 – großer Bildschirm */
+@media (min-width: 900.02px) {
+  /* Arbeiten: wenn die Karten ihre Maximalhöhe haben, rückt der ganze Block senkrecht in die Mitte (Wert setzt das Skript) */
+  .arbeiten { padding-top: calc(var(--navh, 103px) + clamp(40px, 3.4vw, 50px) + var(--wpush, 0px)); }
+  /* Zur Person: wächst ab etwa 1440 px nicht mehr voll mit – seitlich 4 × Nav-Abstand nach innen, höchstens 1600 px breit */
+  .ueber__body { width: 100%; max-width: min(100%, max(1280px, 100vw - 8 * var(--pad)), 1600px); margin-inline: auto; }
+}
